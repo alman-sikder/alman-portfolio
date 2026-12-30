@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper-warm: #F4EFE6;
+  --ink-sepia: #2A241E;
+  --parchment-cool: #EFECE6;
+  --slate-draft: #1D2A33;
+  --sage-deep: #2D4739;
+  --brass-muted: #C47D2B;
+  --alabaster: #F7F3EB;
+  --espresso: #181512;
+  --charcoal-matte: #121312;
+  --bone-soft: #ECE8E1;
+}
+
+/* Subtle paper grain & blueprint utilities */
+.bg-notebook-grid {
+  background-image:
+    linear-gradient(to right, rgba(42, 36, 30, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 36, 30, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-swiss-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 42, 51, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 42, 51, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-telemetry-grid {
+  background-image:
+    radial-gradient(rgba(236, 232, 225, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Claymorphic & Neumorphic surfaces for Chapter 03 */
+.clay-card {
+  background: rgba(247, 243, 235, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 40px -18px rgba(24, 21, 18, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(24, 21, 18, 0.05);
+}
+
+.neu-pill {
+  background: #F1ECE2;
+  box-shadow:
+    4px 4px 10px rgba(24, 21, 18, 0.09),
+    -4px -4px 10px rgba(255, 255, 255, 0.85);
+}
+
+.neu-pill-active {
+  background: #181512;
+  color: #F7F3EB;
+  box-shadow:
+    inset 2px 2px 6px rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(24, 21, 18, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

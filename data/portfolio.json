@@ -1,0 +1,654 @@
+{
+  "updatedAt": "2026-12-29T16:00:00Z",
+  "hero": {
+    "name": "Alman Sikder",
+    "roleLine": "First-Gen Builder · INTJ Systems Thinker · Researcher · CEO",
+    "headline": "From Ramdia to Atmospheric Models, CERN Beams & Multi-Venture Execution.",
+    "subheadline": "A walking tour through how a village upbringing turned into empirical water research, EdTech platforms, and AI-driven weather & urban drainage systems.",
+    "motto": "Better us, better earth.",
+    "bio": "I pay attention to how a room works before I speak. Raised in Ramdia, Kashiani, Gopalganj, I learned early that scarce resources force sharper math. Today I study Meteorology at the University of Dhaka, lead ATIMESM, mentor students on SAT and IELTS, advise businesses, and train machine learning models for weather forecasting and urban flood-gate control.",
+    "location": "Ramdia, Kashiani, Gopalganj → Dhaka, Bangladesh",
+    "portraitPath": "/images/alman-portrait.jpeg",
+    "whatsappNumber": "+8801581872622",
+    "whatsappUrl": "https://wa.me/8801581872622",
+    "email": "antualmansikder3.1416@gmail.com",
+    "badges": [
+      "CEO of ATIMESM",
+      "SAT 1530 · IELTS 7.0",
+      "SJWP Finalist",
+      "DU Meteorology"
+    ],
+    "collarCard": {
+      "idCode": "AS-INTJ-01",
+      "clearance": "FIELD TOUR PASS",
+      "statusNote": "Training domain data for weather modeling & flood-gate telemetry",
+      "quickFact": "5 ventures · 3 research papers · 1530 SAT"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch-01",
+      "number": "01",
+      "eraTheme": "field-notebook",
+      "eyebrow": "Chapter 01 · Origin Coordinates",
+      "title": "First-Gen Roots",
+      "subtitle": "Ramdia, Kashiani, Gopalganj → Early Micro-Ventures",
+      "summary": "Everything started in Ramdia with no safety net and plenty of time to watch how local trade worked. I earned GPA 5.00/5.00 scholarships in both SSC (Ramdia SK. SK. Bidyapith, 2021) and HSC (Birshreshtha Noor Mohammad Public College, 2024). Between classes, I ran three small cash-flow experiments: reselling laptops and accessories, sourcing shipyard antiques, and testing edible spoons and cups.",
+      "marginalia": [
+        "Field Note 01: Scarce capital strips away vanity metrics. Either an item sells at margin or it sits in your room.",
+        "Field Note 02: Divide large problems into small, testable parts. Run the cheapest experiment first."
+      ],
+      "milestones": [
+        {
+          "id": "m-ssc",
+          "year": "2021",
+          "title": "SSC Scholarship — Ramdia SK. SK. Bidyapith",
+          "detail": "GPA 5.00/5.00 with Board Scholarship. Built the baseline study discipline in Gopalganj.",
+          "tag": "Academic Base"
+        },
+        {
+          "id": "m-laptops",
+          "year": "2021–2022",
+          "title": "Reselling Laptops & Accessories",
+          "detail": "Sourced used hardware, inspected battery/thermal health, priced repairs, and flipped units to students.",
+          "tag": "Micro-Venture 01"
+        },
+        {
+          "id": "m-antiques",
+          "year": "2022–2023",
+          "title": "Shipyard Antiques Shop",
+          "detail": "Sourced brass gauges, compasses, and salvage pieces from shipbreaking yards for collectors.",
+          "tag": "Micro-Venture 02"
+        },
+        {
+          "id": "m-edible",
+          "year": "2023–2025",
+          "title": "Edible Spoons & Cups",
+          "detail": "Prototyped biodegradable cutlery alternatives to single-use plastic; learned unit-cost ceilings firsthand.",
+          "tag": "Micro-Venture 03"
+        },
+        {
+          "id": "m-hsc",
+          "year": "2024",
+          "title": "HSC Scholarship — BNMPC, Dhaka",
+          "detail": "GPA 5.00/5.00 with Scholarship at Birshreshtha Noor Mohammad Public College; served as IT Club President.",
+          "tag": "Academic Step"
+        }
+      ]
+    },
+    {
+      "id": "ch-02",
+      "number": "02",
+      "eraTheme": "swiss-blueprint",
+      "eyebrow": "Chapter 02 · Empirical Rigor",
+      "title": "First Principles & Research",
+      "subtitle": "SJWP, CERN, Cambridge, TEIEE & DU Meteorology",
+      "summary": "Questions about saline water, agricultural runoff, and particle detectors pushed me from science fairs into peer-reviewed and international arenas. Alongside a 1530 SAT and 7.0 IELTS, I represented Bangladesh at the Stockholm Junior Water Prize, joined CERN Beamline4School, reached the Xylem Innovative Challenge finals, and entered the Department of Meteorology at the University of Dhaka.",
+      "marginalia": [
+        "Schematic Note: Water purification, Luffa water retention, and atmospheric pressure share one rule—flux follows gradients.",
+        "Benchmark Note: Standardized tests (SAT 1530, IELTS 7.0) are pattern-recognition systems. Decode the rubric, then drill."
+      ],
+      "milestones": [
+        {
+          "id": "m-sjwp23",
+          "year": "2023",
+          "title": "Stockholm Junior Water Prize — International Finalist",
+          "detail": "Awarded Finalist Diploma in Stockholm for low-cost solar distillation and activated carbon purification.",
+          "tag": "International"
+        },
+        {
+          "id": "m-cern",
+          "year": "2023",
+          "title": "CERN Beamline4School & Dark Matter Paper",
+          "detail": "Co-authored analysis exploring dark matter interactions with high-energy neutrino beams.",
+          "tag": "Physics"
+        },
+        {
+          "id": "m-sjwp24",
+          "year": "2024",
+          "title": "SJWP National Seed Fund & Xylem Finalist",
+          "detail": "Secured National Seed Fund (2024) and reached the Xylem Innovative Challenge International Finals.",
+          "tag": "Water Tech"
+        },
+        {
+          "id": "m-du",
+          "year": "2025–Present",
+          "title": "B.Sc. in Meteorology — University of Dhaka",
+          "detail": "Studying atmospheric physics, synoptic data, and climate systems while active in DU Research, Environment & Band Societies.",
+          "tag": "University"
+        }
+      ]
+    },
+    {
+      "id": "ch-03",
+      "number": "03",
+      "eraTheme": "alabaster-atelier",
+      "eyebrow": "Chapter 03 · Multi-Engine Execution",
+      "title": "The Venture Ecosystem",
+      "subtitle": "Media & Community Funneling into EdTech, Research Advisory & D2C",
+      "summary": "Standalone tutoring hits an hour ceiling fast. I structured my work as an interconnected funnel: Almanacy publishes organic breakdowns to draw curious students, who then route into DSAT / ATimesM, IELTS Prep, or ALMA Research mentorship. Jersey Central runs alongside as a high-margin D2C custom apparel engine.",
+      "marginalia": [
+        "Systems Note: One audience, multiple verticals. Media lowers acquisition cost across every product.",
+        "Operator Rule: If a workflow repeats three times a week, document it, template it, or automate it."
+      ],
+      "milestones": [
+        {
+          "id": "m-almanacy",
+          "year": "Active",
+          "title": "Almanacy — Organic Media Funnel",
+          "detail": "YouTube channel distributing clear mental models, study systems, and real-world project logs.",
+          "tag": "Top of Funnel"
+        },
+        {
+          "id": "m-atimesm",
+          "year": "Active",
+          "title": "ATIMESM & DSAT / IELTS Prep",
+          "detail": "Dedicated prep platforms and Facebook communities converting test-takers with structured diagnostics.",
+          "tag": "EdTech Engines"
+        },
+        {
+          "id": "m-alma-res",
+          "year": "Active",
+          "title": "ALMA Research Advisory",
+          "detail": "Guiding high-school and undergrad students through paper structure, competition framing, and data analysis.",
+          "tag": "Mentorship"
+        },
+        {
+          "id": "m-jersey",
+          "year": "Active",
+          "title": "Jersey Central — D2C Custom Apparel",
+          "detail": "Direct-to-consumer custom jersey fulfillment serving campus teams, clubs, and tournaments.",
+          "tag": "D2C Commerce"
+        }
+      ]
+    },
+    {
+      "id": "ch-04",
+      "number": "04",
+      "eraTheme": "dark-telemetry",
+      "eyebrow": "Chapter 04 · Active R&D",
+      "title": "The Frontier Engine",
+      "subtitle": "AI/ML, Weather Forecasting, Urban Flood-Gate Systems & Consultancy",
+      "summary": "Right now I am focused on applied machine learning and physical-infrastructure bottlenecks. That means curating and feeding domain-specific meteorological datasets for localized forecasting, designing smarter city drainage and flood-gate control logic to stop urban waterlogging, and advising founders and investors on technical and operational execution.",
+      "marginalia": [
+        "Telemetry Note: Dhaka waterlogging is a timing and valve-routing problem as much as a rainfall volume problem.",
+        "Advisory Note: Investors buy clarity on bottlenecks, unit economics, and execution speed—not slide adjectives."
+      ],
+      "milestones": [
+        {
+          "id": "m-ai-weather",
+          "year": "2025–2026",
+          "title": "Domain Data Pipelines for Weather Modeling",
+          "detail": "Structuring atmospheric, rainfall, and station time-series data for ML forecasting experiments.",
+          "tag": "AI / Meteorology"
+        },
+        {
+          "id": "m-drainage",
+          "year": "2025–2026",
+          "title": "Urban Drainage & Flood-Gate Control Logic",
+          "detail": "Modeling sensor-triggered sluice/flood-gate schedules to reduce street waterlogging during peak monsoon.",
+          "tag": "Civic Systems"
+        },
+        {
+          "id": "m-consult",
+          "year": "Ongoing",
+          "title": "Business, Investor & Academic Consultancy",
+          "detail": "1-on-1 strategy sprints for early ventures, investor readiness, DSAT/IELTS prep, and research teams.",
+          "tag": "Consultancy"
+        }
+      ]
+    }
+  ],
+  "ventures": [
+    {
+      "id": "v-almanacy",
+      "name": "Almanacy",
+      "roleTag": "Media & Organic Funnel",
+      "funnelStage": "Top of Funnel",
+      "communityUrl": "https://www.youtube.com/@Almanacy",
+      "communityLabel": "YouTube Channel",
+      "investorCopy": {
+        "thesis": "Zero-CAC organic acquisition engine that builds trust at scale before any paid pitch.",
+        "mechanics": "Long-form and short-form video essays route high-intent viewers directly into EdTech and research cohorts.",
+        "signal": "Feeds qualified leads across ATIMESM, IELTS Prep, and ALMA Research."
+      },
+      "studentCopy": {
+        "offer": "Free breakdowns on study mechanics, competition prep, and building projects from scratch.",
+        "outcome": "Clear, no-fluff playbooks you can apply the same evening.",
+        "format": "Public YouTube library & periodic field logs."
+      }
+    },
+    {
+      "id": "v-alma-research",
+      "name": "ALMA Research",
+      "roleTag": "Advisory & Mentorship",
+      "funnelStage": "Advisory",
+      "platformUrl": "https://alma-research.vercel.app",
+      "platformLabel": "Open Platform",
+      "communityUrl": "https://www.facebook.com/profile.php?id=100095517307359",
+      "communityLabel": "Facebook Page",
+      "investorCopy": {
+        "thesis": "High-margin research mentorship turning competition pedigree (SJWP, CERN, Cambridge) into repeatable student outputs.",
+        "mechanics": "Structured milestone sprints from problem framing and literature review to data analysis and paper submission.",
+        "signal": "Strong word-of-mouth retention among ambitious STEM applicants."
+      },
+      "studentCopy": {
+        "offer": "Hands-on guidance to design experiments, analyze datasets, and write competition-grade papers.",
+        "outcome": "A real manuscript or prototype ready for fairs, journals, or college applications.",
+        "format": "1-on-1 & small-cohort research sprints."
+      }
+    },
+    {
+      "id": "v-dsat",
+      "name": "DSAT / ATimesM",
+      "roleTag": "EdTech / Test Prep",
+      "funnelStage": "Core Engine",
+      "platformUrl": "https://alma-dsat-prep.vercel.app",
+      "platformLabel": "Open Platform",
+      "communityUrl": "https://www.facebook.com/Edu.ATimesM",
+      "communityLabel": "Facebook Page",
+      "investorCopy": {
+        "thesis": "Systematized Digital SAT prep built around a 1530 scorer's error-log methodology.",
+        "mechanics": "Diagnostic web app paired with targeted module drills and community accountability.",
+        "signal": "Repeatable curriculum with low marginal delivery cost per student."
+      },
+      "studentCopy": {
+        "offer": "Digital SAT math and reading/writing prep focused on pacing, traps, and mistake tracking.",
+        "outcome": "Measurable score jumps without wasting months on random worksheets.",
+        "format": "Web prep platform + guided sessions."
+      }
+    },
+    {
+      "id": "v-ielts",
+      "name": "IELTS Prep",
+      "roleTag": "EdTech / Test Prep",
+      "funnelStage": "Core Engine",
+      "platformUrl": "https://alma-ielts-prep.vercel.app",
+      "platformLabel": "Open Platform",
+      "communityUrl": "https://www.facebook.com/profile.php?id=100095704470026",
+      "communityLabel": "Facebook Page",
+      "investorCopy": {
+        "thesis": "Focused IELTS preparation capturing university-bound and migration-intent learners.",
+        "mechanics": "Rubric-first feedback loops across Writing, Speaking, Listening, and Reading modules.",
+        "signal": "Cross-sells naturally with DSAT and research advisory cohorts."
+      },
+      "studentCopy": {
+        "offer": "Targeted band-score coaching built around official examiner criteria.",
+        "outcome": "Faster band improvement by fixing recurring structural and coherence leaks.",
+        "format": "Interactive web tools + feedback sessions."
+      }
+    },
+    {
+      "id": "v-jersey",
+      "name": "Jersey Central",
+      "roleTag": "D2C Custom Apparel",
+      "funnelStage": "D2C Commerce",
+      "platformUrl": "https://jersey-central-fawn.vercel.app/",
+      "platformLabel": "Open Storefront",
+      "communityUrl": "https://www.facebook.com/profile.php?id=61585287132760",
+      "communityLabel": "Facebook Page",
+      "investorCopy": {
+        "thesis": "Batch-order D2C apparel engine serving campus departments, clubs, and local tournaments.",
+        "mechanics": "Upfront group orders minimize inventory risk while keeping per-unit production margins healthy.",
+        "signal": "Real-world supply chain execution from design spec to delivery."
+      },
+      "studentCopy": {
+        "offer": "Custom jerseys for university batches, sports clubs, and tournament squads.",
+        "outcome": "Sharp prints, durable fabric, and reliable group delivery timelines.",
+        "format": "Online catalog + direct batch ordering."
+      }
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-cambridge",
+      "title": "Eco-Friendly and Cost-Effective Water Purification for Highly Polluted and Saline Sources Using Solar Powered Distillation and Activated Carbon",
+      "venue": "Cambridge",
+      "contributions": "Principal Investigator, Project Developer, Analyst, Author",
+      "summary": "Designed and tested a low-cost solar distillation unit paired with activated carbon filtration to treat heavily contaminated and saline water sources without grid power."
+    },
+    {
+      "id": "pub-cern",
+      "title": "Exploring Dark Matter Interactions with High-Energy Neutrino Beams",
+      "venue": "CERN (Beamline4School / ResearchGate)",
+      "contributions": "Analyst, Author",
+      "summary": "Investigated theoretical and detector-level signatures of dark matter scattering within high-energy neutrino beamline setups."
+    },
+    {
+      "id": "pub-teiee",
+      "title": "Investigation of the Effectiveness of Using Luffa Cylindrica to Reduce Water Consumption in Agriculture",
+      "venue": "TEIEE",
+      "contributions": "Principal Investigator, Project Developer, Analyst, Author",
+      "summary": "Evaluated fibrous Luffa Cylindrica matrices as a biodegradable soil-moisture retention medium to lower irrigation demand in water-stressed crops."
+    }
+  ],
+  "honors": [
+    {
+      "id": "h-sjwp-23",
+      "title": "Stockholm Junior Water Prize",
+      "award": "Finalist Diploma",
+      "scope": "International",
+      "year": "2023"
+    },
+    {
+      "id": "h-sjwp-24",
+      "title": "Stockholm Junior Water Prize",
+      "award": "Seed Fund",
+      "scope": "National",
+      "year": "2024"
+    },
+    {
+      "id": "h-xylem",
+      "title": "Xylem Innovative Challenge",
+      "award": "Finalist",
+      "scope": "International",
+      "year": "2024"
+    },
+    {
+      "id": "h-cern",
+      "title": "CERN Beamline4School",
+      "award": "Participant",
+      "scope": "National",
+      "year": "2023"
+    },
+    {
+      "id": "h-nsf",
+      "title": "National Science Fair",
+      "award": "Winner × 2, Runner-up × 1",
+      "scope": "National & District",
+      "year": "2019, 2020, 2021"
+    },
+    {
+      "id": "h-astro",
+      "title": "Astronomy Olympiad SAROO",
+      "award": "Gold Medalist × 2",
+      "scope": "National",
+      "year": "2022"
+    },
+    {
+      "id": "h-literacy",
+      "title": "1st National Literacy Fest",
+      "award": "Winner",
+      "scope": "National",
+      "year": "2023"
+    },
+    {
+      "id": "h-bnmpc-sports",
+      "title": "BNMPC Inter College Chess, Badminton & Marathons",
+      "award": "Champion",
+      "scope": "School / Local",
+      "year": "2023, 2025"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-du",
+      "institution": "University of Dhaka",
+      "degree": "B.Sc. in Meteorology",
+      "period": "2025 – Present",
+      "result": "Active Undergraduate · Atmospheric & Climate Systems",
+      "location": "Dhaka, Bangladesh"
+    },
+    {
+      "id": "edu-hsc",
+      "institution": "Birshreshtha Noor Mohammad Public College (BNMPC)",
+      "degree": "Higher Secondary Certificate (HSC)",
+      "period": "2024",
+      "result": "GPA 5.00 / 5.00 (Scholarship)",
+      "location": "Dhaka, Bangladesh"
+    },
+    {
+      "id": "edu-ssc",
+      "institution": "Ramdia SK. SK. Bidyapith",
+      "degree": "Secondary School Certificate (SSC)",
+      "period": "2021",
+      "result": "GPA 5.00 / 5.00 (Scholarship)",
+      "location": "Ramdia, Kashiani, Gopalganj"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "c-durs",
+      "organization": "Dhaka University Research Society",
+      "position": "Member",
+      "period": "June 2025 – Present"
+    },
+    {
+      "id": "c-dues",
+      "organization": "Dhaka University Environment Society",
+      "position": "Member",
+      "period": "May 2025 – Present"
+    },
+    {
+      "id": "c-dubs",
+      "organization": "Dhaka University Band Society",
+      "position": "Member",
+      "period": "May 2025 – Present"
+    },
+    {
+      "id": "c-bnmpc-it",
+      "organization": "BNMPC IT Club",
+      "position": "Former President (Prefect 2024)",
+      "period": "April 2023 – December 2024"
+    },
+    {
+      "id": "c-youthnet",
+      "organization": "YouthNet Global Bangladesh",
+      "position": "Leader",
+      "period": "Active"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-tanvir",
+      "name": "Tanvir Ahmed, PhD",
+      "title": "Professor & Director, ITN-BUET",
+      "affiliation": "Department of Civil Engineering, BUET, Dhaka-1000",
+      "email": "tanvir@itn-buet.org"
+    },
+    {
+      "id": "ref-mokhlesur",
+      "name": "Md Mokhlesur Rahman",
+      "title": "Associate Professor & Moderator, BNMPC IT Club",
+      "affiliation": "Birshreshtha Noor Mohammad Public College, Dhaka-1209",
+      "email": "mukhlesurrahman039@gmail.com"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "cap-research",
+      "category": "Research & Mentorship",
+      "title": "Competition & Paper Mentorship",
+      "description": "End-to-end framing for science fairs, SJWP-style water/climate proposals, and student manuscripts.",
+      "deliverables": [
+        "Hypothesis & methodology design",
+        "Data cleaning & error analysis",
+        "Manuscript & pitch deck review"
+      ],
+      "whatsappPrefill": "Hi Alman, I want to discuss Research & Mentorship."
+    },
+    {
+      "id": "cap-tutoring",
+      "category": "DSAT / IELTS / Academic Tutoring",
+      "title": "High-Score Test & Subject Coaching",
+      "description": "Diagnostic-driven coaching for Digital SAT (1530 blueprint), IELTS (7.0+ rubric), and core STEM subjects.",
+      "deliverables": [
+        "Baseline diagnostic & error log",
+        "Timed module strategy",
+        "Weekly targeted drills"
+      ],
+      "whatsappPrefill": "Hi Alman, I am interested in DSAT / IELTS / Academic Tutoring."
+    },
+    {
+      "id": "cap-aiml",
+      "category": "AI / ML & Automation",
+      "title": "Applied ML & Workflow Automation",
+      "description": "Training domain-specific models, structuring messy datasets, and automating repetitive operational pipelines.",
+      "deliverables": [
+        "Dataset curation & feature engineering",
+        "Model training & validation loops",
+        "Custom web/API automation tools"
+      ],
+      "whatsappPrefill": "Hi Alman, I would like to discuss an AI/ML or automation project."
+    },
+    {
+      "id": "cap-weather",
+      "category": "Weather & Drainage Systems",
+      "title": "Weather Modeling & Urban Flood-Gate R&D",
+      "description": "Feeding meteorological telemetry into forecasting models and redesigning city drainage/sluice-gate schedules to cut waterlogging.",
+      "deliverables": [
+        "Rainfall & pressure time-series prep",
+        "Drainage bottleneck & valve logic",
+        "Forecast-triggered flood-gate models"
+      ],
+      "whatsappPrefill": "Hi Alman, let us talk about weather forecasting or drainage/flood-gate systems."
+    },
+    {
+      "id": "cap-consult",
+      "category": "Business & Investor Consultancy",
+      "title": "Venture Architecture & Investor Readiness",
+      "description": "Auditing unit economics, distribution funnels, and technical roadmaps for early-stage operators and investors.",
+      "deliverables": [
+        "Funnel & margin audit",
+        "Go-to-market experiment plan",
+        "Technical due diligence brief"
+      ],
+      "whatsappPrefill": "Hi Alman, I want to book a Business / Investor Consultancy session."
+    }
+  ],
+  "ledgerPages": [
+    {
+      "id": "lp-1",
+      "pageNumber": "01",
+      "title": "Mistakes & Execution",
+      "subtitle": "Slow patches, missed deadlines, and why the defect log still ships work.",
+      "paragraphs": [
+        "I procrastinate. Sometimes I stall for two days on a problem I already know how to solve, just because the setup feels tedious.",
+        "In 2022 I mispriced two laptop flips and ate the repair bill myself. Later, an edible-cup batch warped in humid storage because I skipped a basic moisture test. Good intentions do not fix wet starch.",
+        "What keeps things moving is not willpower. It is a plain defect log. Every time a study block, code push, or shipment slips, I write down the exact friction point and cut the next step in half until it ships."
+      ],
+      "fieldNote": "Rule of thumb: A messy prototype deployed on Tuesday beats a spotless plan sitting in Notion on Friday."
+    },
+    {
+      "id": "lp-2",
+      "pageNumber": "02",
+      "title": "Bugs, Loopholes & Risk",
+      "subtitle": "Spotting broken rules, bottlenecks, and asymmetric bets without theatrics.",
+      "paragraphs": [
+        "Every system has seams. Most people complain about them; I map them.",
+        "Whether it is a standardized test rubric, a clogged Dhaka storm drain, or a pricing gap in campus apparel, there is usually one constraint holding 80% of the outcome hostage. Find that lever first.",
+        "I take sharp risks when the downside is capped and the upside compounds. If an experiment fails, I close it cleanly, keep the notes, and move on without making it part of my identity."
+      ],
+      "fieldNote": "Diagnostic check: Ask 'which rule here is enforced by habit rather than physics?'—then test the seam."
+    },
+    {
+      "id": "lp-3",
+      "pageNumber": "03",
+      "title": "Ambient Radar & Adaptation",
+      "subtitle": "Reading rooms quietly, testing habits like experiments, and leaving cleanly.",
+      "paragraphs": [
+        "Walk into a new room and stay quiet for ten minutes. You will see who actually makes decisions, who performs for status, and where the real work gets done.",
+        "I treat routines and environments like lab trials. I have tried rigid 5 AM schedules, late-night coding sprints, formal debates, and street-level sourcing. Keep what raises output; drop what only looks disciplined.",
+        "When a project or partnership stops fitting, there is no reason to drag it out. End it politely, settle every obligation, and redirect the bandwidth."
+      ],
+      "fieldNote": "Field habit: Adapt fast to the room's temperature, but never rent out your long-term compass."
+    },
+    {
+      "id": "lp-4",
+      "pageNumber": "04",
+      "title": "The 20-Year F4 Horizon & Self-Sufficiency",
+      "subtitle": "Treating a multi-decade petition as an open variable, not a waiting room.",
+      "paragraphs": [
+        "My family's F4 immigration petition has been sitting in a 20-year queue. An embassy interview might happen in a few years, or it might shift again.",
+        "Waiting passively for a stamp is a trap. You cannot build a life on a consulate calendar you do not control.",
+        "So I build portable assets: meteorological modeling, ML pipelines, English/SAT instruction, and online revenue engines that work from Dhaka, Stockholm, or anywhere else. If the visa clears, I land ready. If it stalls, nothing stops."
+      ],
+      "fieldNote": "Core hedge: Own skills and distribution that cross borders faster than paperwork."
+    }
+  ],
+  "predictor": {
+    "horizons": [
+      {
+        "id": "h-90d",
+        "label": "90-Day Sprint",
+        "note": "Compress scope to one measurable deliverable and weekly feedback."
+      },
+      {
+        "id": "h-1y",
+        "label": "12-Month Build",
+        "note": "Stack distribution + proof of work before scaling headcount or spend."
+      },
+      {
+        "id": "h-5y",
+        "label": "5-Year / Portable Horizon",
+        "note": "Prioritize borderless skills, IP, and compounding systems over local-only perks."
+      }
+    ],
+    "constraints": [
+      {
+        "id": "c-capital",
+        "label": "Scarce Capital",
+        "riskNote": "Avoid fixed overhead and inventory lock-in; validate with pre-orders or service cash flow."
+      },
+      {
+        "id": "c-procrastination",
+        "label": "Execution Drag / Stalling",
+        "riskNote": "Break the next task to a 25-minute atomic unit and log every blocker publicly or in a defect sheet."
+      },
+      {
+        "id": "c-distribution",
+        "label": "Low Distribution / Reach",
+        "riskNote": "Stop tweaking the product in private; ship one useful breakdown a week where buyers already gather."
+      },
+      {
+        "id": "c-data",
+        "label": "Messy Domain Data / Tech Debt",
+        "riskNote": "Audit input quality before tuning models; garbage station telemetry ruins any forecast."
+      }
+    ],
+    "pathways": [
+      {
+        "id": "p-research",
+        "label": "Research & Global Competitions",
+        "focusPillars": [
+          "Isolate one testable physical or environmental variable",
+          "Build a reproducible low-cost prototype or dataset",
+          "Document failure modes alongside results"
+        ],
+        "nextSteps": [
+          "Draft a 1-page problem statement with measurable baseline metrics",
+          "Run a 14-day bench or dataset pilot before writing the paper",
+          "Reach out via ALMA Research for structured review"
+        ]
+      },
+      {
+        "id": "p-edtech",
+        "label": "Venture / EdTech / D2C Scale",
+        "focusPillars": [
+          "Pair an organic media funnel with a clear paid offer",
+          "Automate diagnostics and intake before hiring",
+          "Track unit margin per cohort or batch"
+        ],
+        "nextSteps": [
+          "Map your current acquisition-to-conversion leak in one table",
+          "Launch a 10-person pilot cohort or pre-order batch",
+          "Book a Venture Architecture audit on WhatsApp"
+        ]
+      },
+      {
+        "id": "p-aiml",
+        "label": "AI / ML, Weather & Urban Systems",
+        "focusPillars": [
+          "Pair domain physics (meteorology/hydrology) with clean time-series",
+          "Benchmark simple baselines before deep architectures",
+          "Design sensor-to-actuator rules for real flood-gate constraints"
+        ],
+        "nextSteps": [
+          "Inventory available rainfall, tide, and drainage telemetry",
+          "Build a baseline error metric tied to urban waterlogging hours",
+          "Connect to collaborate on data pipelines or system design"
+        ]
+      }
+    ]
+  }
+}
