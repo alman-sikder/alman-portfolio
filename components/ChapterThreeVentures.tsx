@@ -173,7 +173,6 @@ export function ChapterThreeVentures({
           {ventures.map((v) => (
             <motion.article
               key={v.id}
-              layout
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
               className="clay-card rounded-3xl border border-[#181512]/12 p-6 flex flex-col justify-between will-change-transform"

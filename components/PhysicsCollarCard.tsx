@@ -113,6 +113,7 @@ export function PhysicsCollarCard({
           rotateX: combinedRotateX,
           rotateY: combinedRotateY,
           transformPerspective: 1000,
+          transformStyle: "preserve-3d",
         }}
         whileHover={{ scale: 1.015 }}
         whileDrag={{ scale: 1.045, cursor: "grabbing" }}
@@ -128,7 +129,10 @@ export function PhysicsCollarCard({
         >
           {/* FRONT FACE */}
           <div
-            style={{ backfaceVisibility: "hidden" }}
+            style={{
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+            }}
             className="rounded-3xl border border-[#181512]/15 bg-[#F7F3EB]/94 backdrop-blur-xl p-5 shadow-[0_26px_60px_-18px_rgba(24,21,18,0.28)]"
           >
             {/* Top slot & ID header */}
@@ -247,6 +251,7 @@ export function PhysicsCollarCard({
           <div
             style={{
               backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
             className="absolute inset-0 rounded-3xl border border-[#ECE8E1]/15 bg-[#181512] text-[#F7F3EB] p-5 shadow-[0_26px_60px_-18px_rgba(24,21,18,0.38)] flex flex-col justify-between"

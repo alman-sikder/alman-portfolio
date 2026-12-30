@@ -153,7 +153,7 @@ export function FieldLedgerBook({
               <motion.div
                 key={spreadIndex}
                 custom={direction}
-                drag="x"
+                drag={isPredictorSpread ? false : "x"}
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.15}
                 onDragEnd={(_, info) => {
