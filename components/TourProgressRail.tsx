@@ -7,10 +7,10 @@ import { Lock, Compass } from "lucide-react";
 
 const STOPS = [
   { id: "hero", label: "Pass", code: "00" },
-  { id: "chapter-01", label: "Roots", code: "01" },
-  { id: "chapter-02", label: "Research", code: "02" },
-  { id: "chapter-03", label: "Ventures", code: "03" },
-  { id: "chapter-04", label: "Frontier", code: "04" },
+  { id: "papers", label: "Papers", code: "01" },
+  { id: "ventures", label: "Ventures", code: "02" },
+  { id: "projects", label: "Projects", code: "03" },
+  { id: "academics", label: "Academics", code: "04" },
   { id: "field-ledger", label: "Ledger", code: "05" },
 ];
 

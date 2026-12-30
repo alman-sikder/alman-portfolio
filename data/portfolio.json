@@ -2,12 +2,12 @@
   "updatedAt": "2026-12-29T16:00:00Z",
   "hero": {
     "name": "Alman Sikder",
-    "roleLine": "First-Gen Builder · INTJ Systems Thinker · Researcher · CEO",
-    "headline": "From Ramdia to Atmospheric Models, CERN Beams & Multi-Venture Execution.",
-    "subheadline": "A walking tour through how a village upbringing turned into empirical water research, EdTech platforms, and AI-driven weather & urban drainage systems.",
+    "roleLine": "Builder · Researcher · Developer · CEO of ATIMESM",
+    "headline": "Atmospheric Physics, CERN Neutrino Analysis & Multi-Venture Execution.",
+    "subheadline": "Published water & particle research, five active EdTech and D2C platforms, and ML-driven weather and flood-gate systems.",
     "motto": "Better us, better earth.",
-    "bio": "I pay attention to how a room works before I speak. Raised in Ramdia, Kashiani, Gopalganj, I learned early that scarce resources force sharper math. Today I study Meteorology at the University of Dhaka, lead ATIMESM, mentor students on SAT and IELTS, advise businesses, and train machine learning models for weather forecasting and urban flood-gate control.",
-    "location": "Ramdia, Kashiani, Gopalganj → Dhaka, Bangladesh",
+    "bio": "Based in Dhaka, Bangladesh. Studying Meteorology at the University of Dhaka, leading ATIMESM, mentoring students on Digital SAT and IELTS, advising founders, and building machine learning pipelines for weather forecasting and urban drainage.",
+    "location": "Dhaka, Bangladesh",
     "portraitPath": "/images/alman-portrait.jpeg",
     "whatsappNumber": "+8801581872622",
     "whatsappUrl": "https://wa.me/8801581872622",
@@ -305,21 +305,24 @@
       "title": "Eco-Friendly and Cost-Effective Water Purification for Highly Polluted and Saline Sources Using Solar Powered Distillation and Activated Carbon",
       "venue": "Cambridge",
       "contributions": "Principal Investigator, Project Developer, Analyst, Author",
-      "summary": "Designed and tested a low-cost solar distillation unit paired with activated carbon filtration to treat heavily contaminated and saline water sources without grid power."
+      "summary": "Designed and tested a low-cost solar distillation unit paired with activated carbon filtration to treat heavily contaminated and saline water sources without grid power.",
+      "paperUrl": "https://doi.org/10.33774/coe-2024-ztkpb"
     },
     {
       "id": "pub-cern",
       "title": "Exploring Dark Matter Interactions with High-Energy Neutrino Beams",
       "venue": "CERN (Beamline4School / ResearchGate)",
       "contributions": "Analyst, Author",
-      "summary": "Investigated theoretical and detector-level signatures of dark matter scattering within high-energy neutrino beamline setups."
+      "summary": "Investigated theoretical and detector-level signatures of dark matter scattering within high-energy neutrino beamline setups.",
+      "paperUrl": "https://www.researchgate.net/publication/387075425_Exploring_Dark_Matter_Interactions_with_High-Energy_Neutrino_Beams"
     },
     {
       "id": "pub-teiee",
       "title": "Investigation of the Effectiveness of Using Luffa Cylindrica to Reduce Water Consumption in Agriculture",
       "venue": "TEIEE",
       "contributions": "Principal Investigator, Project Developer, Analyst, Author",
-      "summary": "Evaluated fibrous Luffa Cylindrica matrices as a biodegradable soil-moisture retention medium to lower irrigation demand in water-stressed crops."
+      "summary": "Evaluated fibrous Luffa Cylindrica matrices as a biodegradable soil-moisture retention medium to lower irrigation demand in water-stressed crops.",
+      "paperUrl": "https://www.teiee.net/Investigation-of-the-Effectiveness-of-Using-Luffa-Cylindrica-to-Reduce-Water-Consumption,200010,0,2.html"
     }
   ],
   "honors": [

@@ -4,12 +4,13 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Activity,
-  MessageCircle,
   CheckCircle2,
   CloudRain,
   Sliders,
+  Info,
 } from "lucide-react";
 import type { CapabilityItem, HeroData, TourChapter } from "@/types/portfolio";
+import { WhatsAppLogo } from "./BrandIcons";
 
 interface ChapterFourProps {
   chapter: TourChapter;
@@ -56,7 +57,7 @@ export function ChapterFourFrontier({
 
   return (
     <section
-      id="chapter-04"
+      id="projects"
       className="relative bg-telemetry-obsidian text-[#EDE8DF] py-20 sm:py-28 border-b border-[#EDE8DF]/12 overflow-hidden"
     >
       {/* Topographic Flow Lines */}
@@ -92,7 +93,7 @@ export function ChapterFourFrontier({
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D48C3B]">
               <Activity className="w-4 h-4" />
-              <span>{chapter.eyebrow}</span>
+              <span>03 · Projects, AI/ML & Frontier R&D</span>
             </div>
             <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium text-[#EDE8DF]">
               {chapter.title}
@@ -102,6 +103,13 @@ export function ChapterFourFrontier({
             </p>
             <p className="mt-4 text-base text-[#EDE8DF]/75 leading-relaxed max-w-xl">
               {chapter.summary}
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-[#EDE8DF]/55">
+              <Info className="w-3.5 h-3.5 text-[#D48C3B]" />
+              <span>
+                Drag the simulation sliders to test drainage outcomes, or filter
+                capabilities below
+              </span>
             </p>
           </div>
 
@@ -247,7 +255,7 @@ export function ChapterFourFrontier({
                       rel="noopener noreferrer"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#4D7C62] px-5 py-3 text-xs font-mono font-semibold text-[#111211] hover:bg-[#629B7B] transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <WhatsAppLogo className="w-4 h-4" />
                       <span>Inquire on WhatsApp</span>
                     </a>
                   </div>

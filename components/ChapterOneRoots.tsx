@@ -72,7 +72,7 @@ export function ChapterOneRoots({ chapter }: ChapterOneProps) {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#9E5B1B]">
             <Feather className="w-4 h-4" />
-            <span>{chapter.eyebrow}</span>
+            <span>03B · Early Micro-Ventures & Origin</span>
           </div>
           <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium text-[#181512]">
             {chapter.title}

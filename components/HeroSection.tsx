@@ -1,9 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, MapPin, MessageCircle, Mail } from "lucide-react";
+import { ArrowDown, Mail, Info } from "lucide-react";
 import type { HeroData } from "@/types/portfolio";
 import { PhysicsCollarCard } from "./PhysicsCollarCard";
+import { SnowfallOverlay } from "./SnowfallOverlay";
+import { CursorRepelHighlight } from "./CursorRepelHighlight";
+import { WhatsAppLogo } from "./BrandIcons";
 
 interface HeroSectionProps {
   hero: HeroData;
@@ -15,7 +18,7 @@ const STAT_TILES = [
   { value: "1530", label: "Digital SAT" },
   { value: "7.0", label: "IELTS Band" },
   { value: "5", label: "Active Ventures" },
-  { value: "3", label: "Research Papers" },
+  { value: "3", label: "Published Papers" },
 ];
 
 export function HeroSection({ hero }: HeroSectionProps) {
@@ -29,6 +32,11 @@ export function HeroSection({ hero }: HeroSectionProps) {
       id="hero"
       className="relative overflow-hidden bg-isobar-dark text-[#EDE8DF] pt-24 pb-16 sm:pt-28 sm:pb-24 border-b border-[#EDE8DF]/10"
     >
+      {/* Top Snowfall & Pile-Up Overlay */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 z-10">
+        <SnowfallOverlay height={150} density={44} />
+      </div>
+
       {/* Animated Atmospheric Isobar Contours */}
       <svg
         aria-hidden="true"
@@ -64,21 +72,16 @@ export function HeroSection({ hero }: HeroSectionProps) {
         />
       </svg>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* Left: Bold Editorial Identity + Visual Stats */}
+          {/* Left: Bold Editorial Identity + Cursor-Repel Key Highlights */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE }}
             className="lg:col-span-7 pt-2 sm:pt-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#EDE8DF]/15 bg-[#EDE8DF]/[0.05] px-4 py-1.5 text-xs font-mono text-[#D48C3B]">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>{hero.location}</span>
-            </div>
-
-            <p className="mt-6 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#7BC49A]">
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#7BC49A]">
               {hero.roleLine}
             </p>
 
@@ -90,36 +93,51 @@ export function HeroSection({ hero }: HeroSectionProps) {
               {hero.subheadline}
             </p>
 
-            {/* 4 Bold Visual Stat Tiles (Show, Don't Tell) */}
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {STAT_TILES.map((stat, idx) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: 0.2 + idx * 0.06, ease: EASE }}
-                  className="rounded-2xl border border-[#EDE8DF]/12 bg-[#1A1B1A]/90 px-4 py-3.5"
-                >
-                  <p className="font-mono text-2xl sm:text-3xl font-bold text-[#D48C3B]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs text-[#EDE8DF]/65">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
+            {/* Cursor-Repel Interactive Stat Highlight Zone */}
+            <CursorRepelHighlight className="mt-8 rounded-3xl border border-[#EDE8DF]/12 bg-[#161716]/85 p-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {STAT_TILES.map((stat, idx) => (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.2 + idx * 0.06,
+                      ease: EASE,
+                    }}
+                    className="rounded-2xl border border-[#EDE8DF]/12 bg-[#111211]/85 px-4 py-3.5 backdrop-blur-sm"
+                  >
+                    <p className="font-mono text-2xl sm:text-3xl font-bold text-[#D48C3B]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-0.5 font-mono text-xs text-[#EDE8DF]/70">
+                      {stat.label}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </CursorRepelHighlight>
+
+            {/* Clear Interactive Instructions */}
+            <p className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-[#EDE8DF]/55">
+              <Info className="w-3.5 h-3.5 text-[#D48C3B]" />
+              <span>
+                Move cursor over stats to repel particles · Pull or flip the ID
+                card on the right
+              </span>
+            </p>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => scrollTo("chapter-01")}
+                onClick={() => scrollTo("papers")}
                 className="inline-flex items-center gap-2 rounded-full bg-[#D48C3B] px-7 py-3.5 text-sm font-semibold text-[#111211] shadow-lg hover:bg-[#E09B4B] transition-colors"
               >
-                <span>Start Walking Tour</span>
+                <span>Explore Papers & Work</span>
                 <ArrowDown className="w-4 h-4" />
               </motion.button>
 
@@ -129,9 +147,9 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 href={hero.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#EDE8DF]/20 bg-[#1A1B1A] px-6 py-3.5 text-sm font-medium text-[#EDE8DF] hover:border-[#7BC49A] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#EDE8DF]/20 bg-[#1A1B1A] px-6 py-3.5 text-sm font-medium text-[#EDE8DF] hover:border-[#25D366] transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#7BC49A]" />
+                <WhatsAppLogo className="w-4 h-4" />
                 <span>WhatsApp</span>
               </motion.a>
 
@@ -151,7 +169,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <PhysicsCollarCard
               hero={hero}
-              onJumpToVentures={() => scrollTo("chapter-03")}
+              onJumpToVentures={() => scrollTo("ventures")}
             />
           </div>
         </div>

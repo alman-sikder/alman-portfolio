@@ -4,14 +4,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Layers,
-  Globe,
-  Share2,
   TrendingUp,
   GraduationCap,
   ArrowRight,
   Radio,
+  Info,
 } from "lucide-react";
 import type { TourChapter, Venture } from "@/types/portfolio";
+import { YouTubeLogo, FacebookLogo, VercelLogo } from "./BrandIcons";
 
 interface ChapterThreeProps {
   chapter: TourChapter;
@@ -21,9 +21,15 @@ interface ChapterThreeProps {
 export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
   const [viewMode, setViewMode] = useState<"investor" | "student">("investor");
 
+  const renderPlatformIcon = (url: string) => {
+    if (url.includes("youtube.com")) return <YouTubeLogo className="w-4 h-4" />;
+    if (url.includes("facebook.com")) return <FacebookLogo className="w-4 h-4" />;
+    return <VercelLogo className="w-3.5 h-3.5" />;
+  };
+
   return (
     <section
-      id="chapter-03"
+      id="ventures"
       className="relative bg-atelier-stone text-[#181512] py-20 sm:py-28 border-b border-[#181512]/15 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
@@ -32,13 +38,20 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#9E5B1B]">
               <Layers className="w-4 h-4" />
-              <span>{chapter.eyebrow}</span>
+              <span>02 · Venture Ecosystem</span>
             </div>
             <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-medium text-[#181512]">
               {chapter.title}
             </h2>
             <p className="mt-2 font-mono text-sm text-[#2D4739]">
               {chapter.subtitle}
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-[#181512]/65">
+              <Info className="w-3.5 h-3.5 text-[#9E5B1B]" />
+              <span>
+                Switch between Investor View and Student View to inspect each
+                venture
+              </span>
             </p>
           </div>
 
@@ -93,7 +106,10 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
           <div className="grid grid-cols-1 md:grid-cols-5 items-center gap-3 text-center">
             <div className="rounded-2xl border border-[#EDE8DF]/15 bg-[#24211D] p-4">
               <p className="font-mono text-[11px] text-[#D48C3B]">TOP OF FUNNEL</p>
-              <p className="mt-1 font-serif text-xl">Almanacy</p>
+              <p className="mt-1 font-serif text-xl inline-flex items-center gap-2 justify-center">
+                <YouTubeLogo className="w-5 h-5" />
+                <span>Almanacy</span>
+              </p>
               <p className="text-xs text-[#EDE8DF]/60">Zero-CAC Media</p>
             </div>
             <div className="flex justify-center">
@@ -115,7 +131,7 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
           </div>
         </div>
 
-        {/* Venture Cards (High-Contrast Dark/Alabaster Framing) */}
+        {/* Venture Cards with Brand Logos */}
         <div
           id="venture-grid"
           className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
@@ -137,8 +153,11 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-serif text-2xl sm:text-3xl font-medium text-[#181512]">
-                  {v.name}
+                <h3 className="mt-5 font-serif text-2xl sm:text-3xl font-medium text-[#181512] flex items-center gap-2.5">
+                  {v.communityUrl?.includes("youtube.com") ? (
+                    <YouTubeLogo className="w-6 h-6 shrink-0" />
+                  ) : null}
+                  <span>{v.name}</span>
                 </h3>
 
                 <AnimatePresence mode="wait">
@@ -210,7 +229,7 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
                     rel="noopener noreferrer"
                     className="neu-btn inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-mono font-semibold text-[#181512] hover:bg-[#181512] hover:text-[#EDE8DF] transition-colors"
                   >
-                    <Globe className="w-4 h-4" />
+                    {renderPlatformIcon(v.platformUrl)}
                     <span>{v.platformLabel || "Open Platform"}</span>
                   </a>
                 ) : null}
@@ -220,9 +239,9 @@ export function ChapterThreeVentures({ chapter, ventures }: ChapterThreeProps) {
                     href={v.communityUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="neu-btn inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-mono font-semibold text-[#2D4739] hover:bg-[#2D4739] hover:text-[#EDE8DF] transition-colors"
+                    className="neu-btn inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-mono font-semibold text-[#181512] hover:bg-[#181512] hover:text-[#EDE8DF] transition-colors"
                   >
-                    <Share2 className="w-4 h-4" />
+                    {renderPlatformIcon(v.communityUrl)}
                     <span>{v.communityLabel || "Community"}</span>
                   </a>
                 ) : null}

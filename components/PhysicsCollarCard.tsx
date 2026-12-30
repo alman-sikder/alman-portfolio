@@ -11,7 +11,6 @@ import {
 import {
   Copy,
   Check,
-  MessageCircle,
   ArrowDownRight,
   GripHorizontal,
   ShieldCheck,
@@ -19,6 +18,7 @@ import {
   MapPin,
 } from "lucide-react";
 import type { HeroData } from "@/types/portfolio";
+import { WhatsAppLogo } from "./BrandIcons";
 
 interface PhysicsCollarCardProps {
   hero: HeroData;
@@ -44,11 +44,33 @@ export function PhysicsCollarCard({
   const springHoverX = useSpring(hoverX, { stiffness: 180, damping: 20 });
   const springHoverY = useSpring(hoverY, { stiffness: 180, damping: 20 });
 
-  const rotateZ = useTransform(springX, [-180, 0, 180], [-12, 0, 12]);
+  const rotateZ = useTransform(springX, [-180, 0, 180], [-10, 0, 10]);
   const dragRotateY = useTransform(springX, [-180, 0, 180], [-14, 0, 14]);
   const dragRotateX = useTransform(springY, [-140, 0, 140], [12, 0, -12]);
-  const lanyardTilt = useTransform(springX, [-180, 0, 180], [16, 0, -16]);
   const sheenX = useTransform(springX, [-150, 0, 150], ["15%", "50%", "85%"]);
+
+  // Dynamic stretching lanyard ribbon paths connecting top anchor (220, 0) to card clasp (220 + springX, 68 + springY)
+  const leftRibbonPath = useTransform(
+    [springX, springY],
+    ([dx, dy]: number[]) => {
+      const endX = 220 + dx;
+      const endY = Math.max(12, 68 + dy);
+      const midX = 220 + dx * 0.42;
+      const midY = endY * 0.52;
+      return `M 208 0 Q ${midX - 8} ${midY} ${endX - 3} ${endY}`;
+    }
+  );
+
+  const rightRibbonPath = useTransform(
+    [springX, springY],
+    ([dx, dy]: number[]) => {
+      const endX = 220 + dx;
+      const endY = Math.max(12, 68 + dy);
+      const midX = 220 + dx * 0.42;
+      const midY = endY * 0.52;
+      return `M 232 0 Q ${midX + 8} ${midY} ${endX + 3} ${endY}`;
+    }
+  );
 
   const combinedRotateX = useTransform(
     [dragRotateX, springHoverY],
@@ -85,24 +107,41 @@ export function PhysicsCollarCard({
   return (
     <div
       ref={constraintsRef}
-      className="relative flex flex-col items-center justify-start pt-0 pb-4 select-none"
+      className="relative flex flex-col items-center justify-start pt-16 pb-6 select-none w-full"
     >
-      {/* Woven Lanyard Strap */}
-      <motion.div
-        style={{ rotate: lanyardTilt, originY: 0 }}
-        className="w-9 h-14 sm:h-16 rounded-b-md bg-gradient-to-b from-[#2A241E] via-[#2D4739] to-[#1D2A33] shadow-lg flex flex-col items-center justify-end pb-1.5 border-x border-[#D48C3B]/45 will-change-transform"
+      {/* Dynamic Stretching SVG Ribbon Tether (anchored at top center, tracks card clasp) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 440 360"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[440px] h-[360px] overflow-visible z-0"
+        fill="none"
       >
-        <div className="w-4 h-4 rounded-full border-2 border-[#D48C3B] bg-[#111211]" />
-      </motion.div>
+        <defs>
+          <linearGradient id="lanyardGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1C2C24" />
+            <stop offset="55%" stopColor="#2D4739" />
+            <stop offset="100%" stopColor="#D48C3B" />
+          </linearGradient>
+        </defs>
+        <motion.path
+          d={leftRibbonPath}
+          stroke="url(#lanyardGrad)"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+        <motion.path
+          d={rightRibbonPath}
+          stroke="url(#lanyardGrad)"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+      </svg>
 
-      {/* Metallic Swivel Clasp */}
-      <div className="w-12 h-3.5 rounded-full bg-gradient-to-r from-[#6E6A63] via-[#F2EDE4] to-[#6E6A63] shadow-md -mt-1 z-10 border border-[#111211]/60" />
-
-      {/* Draggable 3D Collar Card */}
+      {/* Draggable 3D Collar Card + Attached Clasp */}
       <motion.div
         drag
         dragConstraints={constraintsRef}
-        dragElastic={0.45}
+        dragElastic={0.48}
         dragSnapToOrigin
         dragTransition={{ bounceStiffness: 240, bounceDamping: 18 }}
         onPointerMove={handlePointerMove}
@@ -117,10 +156,16 @@ export function PhysicsCollarCard({
           transformStyle: "preserve-3d",
         }}
         whileHover={{ scale: 1.02 }}
-        whileDrag={{ scale: 1.05, cursor: "grabbing" }}
+        whileDrag={{ scale: 1.045, cursor: "grabbing" }}
         onDragStart={() => setInteracted(true)}
-        className="relative -mt-1 w-full max-w-[385px] cursor-grab active:cursor-grabbing will-change-transform"
+        className="relative z-10 w-full max-w-[385px] cursor-grab active:cursor-grabbing will-change-transform"
       >
+        {/* Attached Metallic Swivel Clasp (moves & rotates WITH card) */}
+        <div className="flex flex-col items-center -mb-2.5 relative z-20 pointer-events-none">
+          <div className="w-5 h-5 rounded-full border-2 border-[#D48C3B] bg-[#181512] shadow-md" />
+          <div className="w-11 h-3.5 -mt-1 rounded-full bg-gradient-to-r from-[#5E5A53] via-[#F2EDE4] to-[#5E5A53] shadow-md border border-[#111211]/70" />
+        </div>
+
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 22 }}
@@ -133,18 +178,18 @@ export function PhysicsCollarCard({
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
             }}
-            className="relative overflow-hidden rounded-3xl border border-[#EDE8DF]/20 bg-gradient-to-br from-[#23211E] via-[#191816] to-[#121312] text-[#EDE8DF] p-6 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.65)]"
+            className="relative overflow-hidden rounded-3xl border border-[#EDE8DF]/20 bg-gradient-to-br from-[#23211E] via-[#191816] to-[#121312] text-[#EDE8DF] p-6 pt-5 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.65)]"
           >
             {/* Dynamic Holographic Sheen */}
             <motion.div
               aria-hidden="true"
               style={{ left: sheenX }}
-              className="pointer-events-none absolute -top-24 h-64 w-32 -translate-x-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent blur-md"
+              className="pointer-events-none absolute -top-24 h-64 w-32 -translate-x-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent blur-md"
             />
 
-            {/* Punched Slot + Top ID Bar */}
+            {/* Punched Slot */}
             <div className="flex flex-col items-center mb-3">
-              <div className="h-2.5 w-14 rounded-full bg-[#0A0B0A] border border-[#EDE8DF]/15 shadow-inner" />
+              <div className="h-2.5 w-14 rounded-full bg-[#0A0B0A] border border-[#EDE8DF]/20 shadow-inner" />
             </div>
 
             <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#EDE8DF]/12">
@@ -231,7 +276,7 @@ export function PhysicsCollarCard({
                 onPointerDown={(e) => e.stopPropagation()}
                 className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#4D7C62]/40 bg-[#4D7C62]/20 py-2.5 px-2 text-xs font-medium text-[#EDE8DF] hover:bg-[#4D7C62]/35 transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#7BC49A]" />
+                <WhatsAppLogo className="w-4 h-4" />
                 <span>WhatsApp</span>
               </a>
 
@@ -246,12 +291,12 @@ export function PhysicsCollarCard({
               </button>
             </div>
 
-            <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-mono text-[#EDE8DF]/45">
+            <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-mono text-[#EDE8DF]/50">
               <GripHorizontal className="w-4 h-4" />
               <span>
                 {interacted
-                  ? "Spring physics active · flip icon for specs"
-                  : "Drag, toss, or flip ID pass"}
+                  ? "Elastic tether active · tap rotate icon to flip"
+                  : "Pull, toss, or flip ID badge"}
               </span>
             </div>
           </div>
@@ -285,11 +330,11 @@ export function PhysicsCollarCard({
               <div className="mt-5 space-y-3 text-sm">
                 <div className="flex items-center justify-between border-b border-[#EDE8DF]/10 pb-2.5">
                   <span className="font-mono text-xs text-[#EDE8DF]/55">
-                    COORDINATES
+                    LOCATION
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#EDE8DF]">
                     <MapPin className="w-3.5 h-3.5 text-[#D48C3B]" />
-                    Ramdia → Dhaka
+                    {hero.location}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#EDE8DF]/10 pb-2.5">
@@ -327,7 +372,7 @@ export function PhysicsCollarCard({
                 onPointerDown={(e) => e.stopPropagation()}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4D7C62] py-3 text-xs font-mono font-semibold text-[#111211] hover:bg-[#629B7B] transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppLogo className="w-4 h-4" />
                 <span>WhatsApp Direct ({hero.whatsappNumber})</span>
               </a>
               <p className="text-center font-mono text-[11px] text-[#EDE8DF]/45">
