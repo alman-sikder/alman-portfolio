@@ -19,10 +19,10 @@
       "DU Meteorology"
     ],
     "collarCard": {
-      "idCode": "AS-INTJ-01",
-      "clearance": "FIELD TOUR PASS",
-      "statusNote": "Training domain data for weather modeling & flood-gate telemetry",
-      "quickFact": "5 ventures · 3 research papers · 1530 SAT"
+      "idCode": "ALMAN-01",
+      "clearance": "VERIFIED PASS",
+      "statusNote": "Training weather ML models & scaling ATIMESM",
+      "quickFact": "5 ventures · 3 papers · SAT 1530"
     }
   },
   "chapters": [
@@ -523,50 +523,50 @@
     {
       "id": "lp-1",
       "pageNumber": "01",
-      "title": "Mistakes & Execution",
-      "subtitle": "Slow patches, missed deadlines, and why the defect log still ships work.",
+      "title": "Stalling & Getting Things Shipped",
+      "subtitle": "Why I still procrastinate—and the small habit that keeps work moving.",
       "paragraphs": [
-        "I procrastinate. Sometimes I stall for two days on a problem I already know how to solve, just because the setup feels tedious.",
-        "In 2022 I mispriced two laptop flips and ate the repair bill myself. Later, an edible-cup batch warped in humid storage because I skipped a basic moisture test. Good intentions do not fix wet starch.",
-        "What keeps things moving is not willpower. It is a plain defect log. Every time a study block, code push, or shipment slips, I write down the exact friction point and cut the next step in half until it ships."
+        "I still put off boring setup work. Sometimes a task I could finish in forty minutes sits untouched for two days because the first step feels tedious.",
+        "Back in 2022 I mispriced two used laptops and paid for the repairs out of my own pocket. Another time, an edible-cup batch warped in Dhaka humidity because I skipped a simple moisture check.",
+        "What actually fixed my output wasn't motivation. It was keeping a blunt mistake list. Whenever something slips, I write down what blocked me and shrink the next step until it gets done."
       ],
-      "fieldNote": "Rule of thumb: A messy prototype deployed on Tuesday beats a spotless plan sitting in Notion on Friday."
+      "fieldNote": "Note to self: A rough version running on Tuesday is worth more than a neat plan stuck in notes."
     },
     {
       "id": "lp-2",
       "pageNumber": "02",
-      "title": "Bugs, Loopholes & Risk",
-      "subtitle": "Spotting broken rules, bottlenecks, and asymmetric bets without theatrics.",
+      "title": "Finding Seams & Taking Calculated Bets",
+      "subtitle": "Spotting bottlenecks in tests, traffic, and small businesses.",
       "paragraphs": [
-        "Every system has seams. Most people complain about them; I map them.",
-        "Whether it is a standardized test rubric, a clogged Dhaka storm drain, or a pricing gap in campus apparel, there is usually one constraint holding 80% of the outcome hostage. Find that lever first.",
-        "I take sharp risks when the downside is capped and the upside compounds. If an experiment fails, I close it cleanly, keep the notes, and move on without making it part of my identity."
+        "Most problems have one bottleneck holding everything else back. Once you find it, the rest is just execution.",
+        "It works the same way whether you're decoding SAT question traps, figuring out why a Dhaka street floods during monsoon, or pricing custom jerseys for university clubs.",
+        "I'm willing to take real risks when the downside is clear and the upside compounds. If an idea doesn't work, I shut it down cleanly, keep what I learned, and move on."
       ],
-      "fieldNote": "Diagnostic check: Ask 'which rule here is enforced by habit rather than physics?'—then test the seam."
+      "fieldNote": "Check first: Which constraint here is just habit, and which one is real physics?"
     },
     {
       "id": "lp-3",
       "pageNumber": "03",
-      "title": "Ambient Radar & Adaptation",
-      "subtitle": "Reading rooms quietly, testing habits like experiments, and leaving cleanly.",
+      "title": "Reading Rooms & Moving Cleanly",
+      "subtitle": "Listening first, testing routines, and knowing when to switch.",
       "paragraphs": [
-        "Walk into a new room and stay quiet for ten minutes. You will see who actually makes decisions, who performs for status, and where the real work gets done.",
-        "I treat routines and environments like lab trials. I have tried rigid 5 AM schedules, late-night coding sprints, formal debates, and street-level sourcing. Keep what raises output; drop what only looks disciplined.",
-        "When a project or partnership stops fitting, there is no reason to drag it out. End it politely, settle every obligation, and redirect the bandwidth."
+        "If you stay quiet for ten minutes in a new room, you quickly see who actually does the work and who is just talking.",
+        "I test habits the same way I test projects—keep what measurably helps, drop what only looks productive on paper.",
+        "When a partnership or direction stops making sense, dragging it out helps nobody. Close it respectfully, settle what you owe, and put your energy where it counts."
       ],
-      "fieldNote": "Field habit: Adapt fast to the room's temperature, but never rent out your long-term compass."
+      "fieldNote": "Habit: Adjust fast to new environments without losing your own direction."
     },
     {
       "id": "lp-4",
       "pageNumber": "04",
-      "title": "The 20-Year F4 Horizon & Self-Sufficiency",
-      "subtitle": "Treating a multi-decade petition as an open variable, not a waiting room.",
+      "title": "Building Portable Skills",
+      "subtitle": "Why I focus on work that travels anywhere, regardless of timelines.",
       "paragraphs": [
-        "My family's F4 immigration petition has been sitting in a 20-year queue. An embassy interview might happen in a few years, or it might shift again.",
-        "Waiting passively for a stamp is a trap. You cannot build a life on a consulate calendar you do not control.",
-        "So I build portable assets: meteorological modeling, ML pipelines, English/SAT instruction, and online revenue engines that work from Dhaka, Stockholm, or anywhere else. If the visa clears, I land ready. If it stalls, nothing stops."
+        "Long paperwork queues and external timelines are out of your hands. Waiting around for them to move is a bad strategy.",
+        "Instead, I focus on skills and systems that work anywhere: meteorology, machine learning pipelines, SAT and IELTS teaching, and online businesses.",
+        "Build things that stand on their own feet. That way, wherever you end up, you're already ready."
       ],
-      "fieldNote": "Core hedge: Own skills and distribution that cross borders faster than paperwork."
+      "fieldNote": "Rule: Own skills and distribution that don't depend on a single location."
     }
   ],
   "predictor": {

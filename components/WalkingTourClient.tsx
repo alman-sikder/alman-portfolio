@@ -2,13 +2,14 @@
 
 import { MotionConfig } from "framer-motion";
 import type { PortfolioData } from "@/types/portfolio";
+import { GlobalCursorLight } from "./GlobalCursorLight";
 import { TourProgressRail } from "./TourProgressRail";
 import { HeroSection } from "./HeroSection";
 import { PapersShowcase } from "./PapersShowcase";
 import { ChapterThreeVentures } from "./ChapterThreeVentures";
+import { AcademicsSection } from "./AcademicsSection";
 import { ChapterFourFrontier } from "./ChapterFourFrontier";
 import { ChapterOneRoots } from "./ChapterOneRoots";
-import { AcademicsSection } from "./AcademicsSection";
 import { FieldLedgerBook } from "./FieldLedgerBook";
 import { SiteFooter } from "./SiteFooter";
 
@@ -23,6 +24,7 @@ export function WalkingTourClient({ data }: WalkingTourClientProps) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <GlobalCursorLight />
       <TourProgressRail />
       <main className="flex-1">
         {/* 00. Hero + Top-Right Physics Collar Card */}
@@ -31,12 +33,20 @@ export function WalkingTourClient({ data }: WalkingTourClientProps) {
         {/* 01. Published Papers Showcase */}
         <PapersShowcase publications={data.publications} />
 
-        {/* 02. Venture Ecosystem */}
+        {/* 02. Businesses & Ventures */}
         {ch3 ? (
           <ChapterThreeVentures chapter={ch3} ventures={data.ventures} />
         ) : null}
 
-        {/* 03. Projects, Frontier R&D & Early Micro-Ventures */}
+        {/* 03. Academics, Honors, Societies & References (Always Visible) */}
+        <AcademicsSection
+          education={data.education}
+          honors={data.honors}
+          clubs={data.clubs}
+          references={data.references}
+        />
+
+        {/* 04. Projects, Active R&D & Early Micro-Ventures */}
         {ch4 ? (
           <ChapterFourFrontier
             chapter={ch4}
@@ -46,15 +56,7 @@ export function WalkingTourClient({ data }: WalkingTourClientProps) {
         ) : null}
         {ch1 ? <ChapterOneRoots chapter={ch1} /> : null}
 
-        {/* 04. Academics, Honors, Societies & References */}
-        <AcademicsSection
-          education={data.education}
-          honors={data.honors}
-          clubs={data.clubs}
-          references={data.references}
-        />
-
-        {/* 05. The Field Ledger & Trajectory Predictor */}
+        {/* 05. Alman's Diary & Trajectory Predictor */}
         <FieldLedgerBook
           pages={data.ledgerPages}
           predictor={data.predictor}

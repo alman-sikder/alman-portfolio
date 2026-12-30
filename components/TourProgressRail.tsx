@@ -9,9 +9,9 @@ const STOPS = [
   { id: "hero", label: "Pass", code: "00" },
   { id: "papers", label: "Papers", code: "01" },
   { id: "ventures", label: "Ventures", code: "02" },
-  { id: "projects", label: "Projects", code: "03" },
-  { id: "academics", label: "Academics", code: "04" },
-  { id: "field-ledger", label: "Ledger", code: "05" },
+  { id: "academics", label: "Academics", code: "03" },
+  { id: "projects", label: "Projects", code: "04" },
+  { id: "diary", label: "Diary", code: "05" },
 ];
 
 export function TourProgressRail() {

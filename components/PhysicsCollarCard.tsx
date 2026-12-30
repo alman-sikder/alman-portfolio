@@ -39,36 +39,59 @@ export function PhysicsCollarCard({
   const hoverX = useMotionValue(0);
   const hoverY = useMotionValue(0);
 
-  const springX = useSpring(x, { stiffness: 220, damping: 18, mass: 0.9 });
-  const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.9 });
+  const springX = useSpring(x, { stiffness: 210, damping: 18, mass: 0.95 });
+  const springY = useSpring(y, { stiffness: 210, damping: 18, mass: 0.95 });
   const springHoverX = useSpring(hoverX, { stiffness: 180, damping: 20 });
   const springHoverY = useSpring(hoverY, { stiffness: 180, damping: 20 });
 
   const rotateZ = useTransform(springX, [-180, 0, 180], [-10, 0, 10]);
   const dragRotateY = useTransform(springX, [-180, 0, 180], [-14, 0, 14]);
   const dragRotateX = useTransform(springY, [-140, 0, 140], [12, 0, -12]);
-  const sheenX = useTransform(springX, [-150, 0, 150], ["15%", "50%", "85%"]);
+  const sheenX = useTransform(springX, [-150, 0, 150], ["10%", "50%", "90%"]);
 
-  // Dynamic stretching lanyard ribbon paths connecting top anchor (220, 0) to card clasp (220 + springX, 68 + springY)
-  const leftRibbonPath = useTransform(
+  // Realistic flat woven lanyard strap polygon/ribbon path that bends, twists & stretches naturally
+  const leftStrapFill = useTransform(
     [springX, springY],
     ([dx, dy]: number[]) => {
-      const endX = 220 + dx;
-      const endY = Math.max(12, 68 + dy);
-      const midX = 220 + dx * 0.42;
-      const midY = endY * 0.52;
-      return `M 208 0 Q ${midX - 8} ${midY} ${endX - 3} ${endY}`;
+      const ex = 220 + dx;
+      const ey = Math.max(16, 72 + dy);
+      const mx = 220 + dx * 0.45;
+      const my = ey * 0.5;
+      // Wide flat ribbon (18px at top, tapers smoothly to 12px at clasp)
+      return `M 196 0 Q ${mx - 12} ${my} ${ex - 7} ${ey} L ${ex - 1} ${ey} Q ${mx - 2} ${my} 211 0 Z`;
     }
   );
 
-  const rightRibbonPath = useTransform(
+  const rightStrapFill = useTransform(
     [springX, springY],
     ([dx, dy]: number[]) => {
-      const endX = 220 + dx;
-      const endY = Math.max(12, 68 + dy);
-      const midX = 220 + dx * 0.42;
-      const midY = endY * 0.52;
-      return `M 232 0 Q ${midX + 8} ${midY} ${endX + 3} ${endY}`;
+      const ex = 220 + dx;
+      const ey = Math.max(16, 72 + dy);
+      const mx = 220 + dx * 0.45;
+      const my = ey * 0.5;
+      return `M 229 0 Q ${mx + 2} ${my} ${ex + 1} ${ey} L ${ex + 7} ${ey} Q ${mx + 12} ${my} 244 0 Z`;
+    }
+  );
+
+  const leftSeamPath = useTransform(
+    [springX, springY],
+    ([dx, dy]: number[]) => {
+      const ex = 220 + dx;
+      const ey = Math.max(16, 72 + dy);
+      const mx = 220 + dx * 0.45;
+      const my = ey * 0.5;
+      return `M 203 0 Q ${mx - 7} ${my} ${ex - 4} ${ey}`;
+    }
+  );
+
+  const rightSeamPath = useTransform(
+    [springX, springY],
+    ([dx, dy]: number[]) => {
+      const ex = 220 + dx;
+      const ey = Math.max(16, 72 + dy);
+      const mx = 220 + dx * 0.45;
+      const my = ey * 0.5;
+      return `M 237 0 Q ${mx + 7} ${my} ${ex + 4} ${ey}`;
     }
   );
 
@@ -109,7 +132,7 @@ export function PhysicsCollarCard({
       ref={constraintsRef}
       className="relative flex flex-col items-center justify-start pt-16 pb-6 select-none w-full"
     >
-      {/* Dynamic Stretching SVG Ribbon Tether (anchored at top center, tracks card clasp) */}
+      {/* Realistic Woven Nylon Lanyard Tether with Herringbone Texture & Specular Lighting */}
       <svg
         aria-hidden="true"
         viewBox="0 0 440 360"
@@ -117,27 +140,62 @@ export function PhysicsCollarCard({
         fill="none"
       >
         <defs>
-          <linearGradient id="lanyardGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1C2C24" />
-            <stop offset="55%" stopColor="#2D4739" />
-            <stop offset="100%" stopColor="#D48C3B" />
+          <pattern
+            id="nylonWeave"
+            width="6"
+            height="6"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(35)"
+          >
+            <rect width="6" height="6" fill="#1C2822" />
+            <rect width="3" height="6" fill="#24352D" />
+            <line
+              x1="0"
+              y1="0"
+              x2="6"
+              y2="0"
+              stroke="rgba(255,255,255,0.06)"
+              strokeWidth="1"
+            />
+          </pattern>
+          <linearGradient id="strapLighting" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(0,0,0,0.35)" />
+            <stop offset="45%" stopColor="rgba(255,255,255,0.12)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0.4)" />
           </linearGradient>
+          <filter id="strapShadow" x="-20%" y="-10%" width="140%" height="140%">
+            <feDropShadow
+              dx="0"
+              dy="6"
+              stdDeviation="4"
+              floodColor="#000000"
+              floodOpacity="0.55"
+            />
+          </filter>
         </defs>
-        <motion.path
-          d={leftRibbonPath}
-          stroke="url(#lanyardGrad)"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-        />
-        <motion.path
-          d={rightRibbonPath}
-          stroke="url(#lanyardGrad)"
-          strokeWidth="6.5"
-          strokeLinecap="round"
-        />
+
+        <g filter="url(#strapShadow)">
+          <motion.path d={leftStrapFill} fill="url(#nylonWeave)" />
+          <motion.path d={leftStrapFill} fill="url(#strapLighting)" />
+          <motion.path
+            d={leftSeamPath}
+            stroke="rgba(212,140,59,0.45)"
+            strokeWidth="0.9"
+            strokeDasharray="2.5 2.5"
+          />
+
+          <motion.path d={rightStrapFill} fill="url(#nylonWeave)" />
+          <motion.path d={rightStrapFill} fill="url(#strapLighting)" />
+          <motion.path
+            d={rightSeamPath}
+            stroke="rgba(212,140,59,0.45)"
+            strokeWidth="0.9"
+            strokeDasharray="2.5 2.5"
+          />
+        </g>
       </svg>
 
-      {/* Draggable 3D Collar Card + Attached Clasp */}
+      {/* Draggable 3D Collar Card + Realistic Brushed-Steel Swivel Clasp */}
       <motion.div
         drag
         dragConstraints={constraintsRef}
@@ -160,10 +218,11 @@ export function PhysicsCollarCard({
         onDragStart={() => setInteracted(true)}
         className="relative z-10 w-full max-w-[385px] cursor-grab active:cursor-grabbing will-change-transform"
       >
-        {/* Attached Metallic Swivel Clasp (moves & rotates WITH card) */}
+        {/* Brushed Steel Swivel Clasp & Crimped Collar */}
         <div className="flex flex-col items-center -mb-2.5 relative z-20 pointer-events-none">
-          <div className="w-5 h-5 rounded-full border-2 border-[#D48C3B] bg-[#181512] shadow-md" />
-          <div className="w-11 h-3.5 -mt-1 rounded-full bg-gradient-to-r from-[#5E5A53] via-[#F2EDE4] to-[#5E5A53] shadow-md border border-[#111211]/70" />
+          <div className="w-7 h-3.5 rounded-t-md bg-gradient-to-b from-[#3A3834] to-[#1A1917] border border-[#D48C3B]/40 shadow-md" />
+          <div className="w-4 h-3 -mt-0.5 rounded-sm bg-gradient-to-r from-[#585652] via-[#E8E5DF] to-[#4E4C48] border border-black/40 shadow-sm" />
+          <div className="w-10 h-3 -mt-0.5 rounded-full bg-gradient-to-r from-[#4A4844] via-[#F2EFE9] to-[#4A4844] shadow-[0_3px_6px_rgba(0,0,0,0.5)] border border-black/50" />
         </div>
 
         <motion.div
@@ -178,18 +237,18 @@ export function PhysicsCollarCard({
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
             }}
-            className="relative overflow-hidden rounded-3xl border border-[#EDE8DF]/20 bg-gradient-to-br from-[#23211E] via-[#191816] to-[#121312] text-[#EDE8DF] p-6 pt-5 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.65)]"
+            className="relative overflow-hidden rounded-3xl border border-[#EDE8DF]/22 bg-gradient-to-br from-[#23211E] via-[#191816] to-[#111211] text-[#EDE8DF] p-6 pt-5 shadow-[0_34px_75px_-15px_rgba(0,0,0,0.75)]"
           >
-            {/* Dynamic Holographic Sheen */}
+            {/* Specular Light Reflection */}
             <motion.div
               aria-hidden="true"
               style={{ left: sheenX }}
-              className="pointer-events-none absolute -top-24 h-64 w-32 -translate-x-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent blur-md"
+              className="pointer-events-none absolute -top-24 h-72 w-36 -translate-x-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/[0.09] to-transparent blur-md"
             />
 
             {/* Punched Slot */}
             <div className="flex flex-col items-center mb-3">
-              <div className="h-2.5 w-14 rounded-full bg-[#0A0B0A] border border-[#EDE8DF]/20 shadow-inner" />
+              <div className="h-2.5 w-14 rounded-full bg-[#090A09] border border-[#EDE8DF]/20 shadow-inner" />
             </div>
 
             <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#EDE8DF]/12">
@@ -246,7 +305,7 @@ export function PhysicsCollarCard({
             {/* Active Telemetry Strip */}
             <div className="mt-5 rounded-2xl bg-[#0D0E0D]/80 border border-[#EDE8DF]/10 px-4 py-3">
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#4D7C62]">
-                Current Build
+                Current Focus
               </p>
               <p className="mt-1 text-sm text-[#EDE8DF]/90 leading-snug">
                 {hero.collarCard.statusNote}
@@ -295,7 +354,7 @@ export function PhysicsCollarCard({
               <GripHorizontal className="w-4 h-4" />
               <span>
                 {interacted
-                  ? "Elastic tether active · tap rotate icon to flip"
+                  ? "Woven tether active · tap rotate icon to flip"
                   : "Pull, toss, or flip ID badge"}
               </span>
             </div>

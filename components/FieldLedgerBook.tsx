@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen,
@@ -10,13 +10,65 @@ import {
   AlertTriangle,
   ArrowRight,
   SlidersHorizontal,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import type { HeroData, LedgerPage, PredictorConfig } from "@/types/portfolio";
+import { SnowfallOverlay } from "./SnowfallOverlay";
 
 interface FieldLedgerBookProps {
   pages: LedgerPage[];
   predictor: PredictorConfig;
   hero: HeroData;
+}
+
+function playPageTurnSound(audioCtxRef: React.MutableRefObject<AudioContext | null>) {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioCtx();
+    }
+    const ctx = audioCtxRef.current;
+    if (ctx.state === "suspended") {
+      ctx.resume();
+    }
+
+    const duration = 0.22;
+    const bufferSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < bufferSize; i++) {
+      const t = i / bufferSize;
+      // Crisp paper rustle envelope: quick swell then soft tail
+      const env = Math.sin(t * Math.PI) * Math.pow(1 - t, 0.7);
+      data[i] = (Math.random() * 2 - 1) * env * 0.45;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1600, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(2800, ctx.currentTime + duration);
+    filter.Q.value = 1.2;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.28, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start();
+  } catch {
+    // Ignore audio errors if blocked by browser policy
+  }
 }
 
 export function FieldLedgerBook({
@@ -28,6 +80,8 @@ export function FieldLedgerBook({
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [flippingKey, setFlippingKey] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const audioCtxRef = useRef<AudioContext | null>(null);
 
   const [horizonId, setHorizonId] = useState(
     predictor.horizons[0]?.id ?? "h-90d"
@@ -45,8 +99,11 @@ export function FieldLedgerBook({
       setDirection(next > spreadIndex ? 1 : -1);
       setFlippingKey((k) => k + 1);
       setSpreadIndex(next);
+      if (soundEnabled) {
+        playPageTurnSound(audioCtxRef);
+      }
     },
-    [spreadIndex, totalSpreads]
+    [spreadIndex, totalSpreads, soundEnabled]
   );
 
   useEffect(() => {
@@ -73,25 +130,49 @@ export function FieldLedgerBook({
 
   return (
     <section
-      id="field-ledger"
-      className="relative bg-[#171411] text-[#EDE8DF] py-20 sm:py-28 border-b border-[#EDE8DF]/10 overflow-hidden"
+      id="diary"
+      className="relative bg-[#141210] text-[#EDE8DF] py-20 sm:py-28 border-b border-[#EDE8DF]/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Interactive Dark-Region Snowfall */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 z-0 opacity-65">
+        <SnowfallOverlay height={130} density={30} />
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D48C3B]">
               <BookOpen className="w-4 h-4" />
-              <span>Chapter 05 · Hardcover Ledger</span>
+              <span>05 · Personal Notes</span>
             </div>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-medium text-[#EDE8DF]">
-              The Field Ledger
+              Alman&apos;s Diary
             </h2>
+            <p className="mt-1 font-mono text-xs text-[#EDE8DF]/60">
+              Click the right page to turn forward, left page to turn back
+            </p>
           </div>
 
-          <div className="font-mono text-xs sm:text-sm text-[#EDE8DF]/70">
-            Spread {String(spreadIndex + 1).padStart(2, "0")} /{" "}
-            {String(totalSpreads).padStart(2, "0")}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((s) => !s)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#EDE8DF]/20 bg-[#221D18] px-3.5 py-1.5 text-xs font-mono text-[#EDE8DF]/80 hover:border-[#D48C3B]"
+              title="Toggle page flip sound"
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3.5 h-3.5 text-[#D48C3B]" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5 text-[#EDE8DF]/45" />
+              )}
+              <span>{soundEnabled ? "Sound On" : "Muted"}</span>
+            </button>
+
+            <span className="font-mono text-xs sm:text-sm text-[#EDE8DF]/70">
+              {String(spreadIndex + 1).padStart(2, "0")} /{" "}
+              {String(totalSpreads).padStart(2, "0")}
+            </span>
           </div>
         </div>
 
@@ -125,8 +206,7 @@ export function FieldLedgerBook({
         </div>
 
         {/* Leather-Bound Hardcover Book Frame */}
-        <div className="rounded-[28px] bg-[#2C2119] p-3 sm:p-5 shadow-[0_35px_80px_-20px_rgba(0,0,0,0.8)] border border-[#D48C3B]/25">
-          {/* Paper Stack Thickness */}
+        <div className="rounded-[28px] bg-[#2C2119] p-3 sm:p-5 shadow-[0_35px_80px_-20px_rgba(0,0,0,0.85)] border border-[#D48C3B]/25">
           <div className="relative rounded-2xl bg-[#D8CEBC] p-1 sm:p-1.5 shadow-inner">
             <div
               className="relative overflow-hidden rounded-xl bg-[#F4ECE0] text-[#1F1A16] min-h-[460px]"
@@ -135,10 +215,30 @@ export function FieldLedgerBook({
               {/* Center Spine Gutter */}
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-transparent via-[#1F1A16]/[0.14] to-transparent pointer-events-none z-20"
+                className="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-transparent via-[#1F1A16]/[0.15] to-transparent pointer-events-none z-20"
               />
 
-              {/* Hinged 3D Turning Page Leaf Effect */}
+              {/* Left / Right Clickable Page-Turn Hotspots (on Diary spreads) */}
+              {!isPredictorSpread ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous diary page"
+                    onClick={() => goTo(spreadIndex - 1)}
+                    disabled={spreadIndex === 0}
+                    className="hidden md:block absolute inset-y-0 left-0 w-1/2 z-10 cursor-w-resize disabled:cursor-default bg-transparent hover:bg-black/[0.015] transition-colors"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Next diary page"
+                    onClick={() => goTo(spreadIndex + 1)}
+                    disabled={spreadIndex === totalSpreads - 1}
+                    className="hidden md:block absolute inset-y-0 right-0 w-1/2 z-10 cursor-e-resize disabled:cursor-default bg-transparent hover:bg-black/[0.015] transition-colors"
+                  />
+                </>
+              ) : null}
+
+              {/* Hinged 3D Turning Page Leaf */}
               <AnimatePresence>
                 {flippingKey > 0 ? (
                   <motion.div
@@ -146,7 +246,7 @@ export function FieldLedgerBook({
                     aria-hidden="true"
                     initial={{
                       rotateY: direction > 0 ? 0 : -180,
-                      opacity: 0.9,
+                      opacity: 0.92,
                     }}
                     animate={{
                       rotateY: direction > 0 ? -180 : 0,
@@ -167,25 +267,17 @@ export function FieldLedgerBook({
                 <motion.div
                   key={spreadIndex}
                   custom={direction}
-                  drag={isPredictorSpread ? false : "x"}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.12}
-                  onDragEnd={(_, info) => {
-                    if (info.offset.x < -60) goTo(spreadIndex + 1);
-                    else if (info.offset.x > 60) goTo(spreadIndex - 1);
-                  }}
-                  initial={{ opacity: 0, x: direction > 0 ? 24 : -24 }}
+                  initial={{ opacity: 0, x: direction > 0 ? 22 : -22 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction > 0 ? -24 : 24 }}
+                  exit={{ opacity: 0, x: direction > 0 ? -22 : 22 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-6 sm:p-10 md:p-12"
+                  className="relative p-6 sm:p-10 md:p-12"
                 >
                   {currentPage ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-start">
-                      {/* Left Page */}
                       <div>
                         <span className="font-mono text-xs font-semibold text-[#9E5B1B]">
-                          LEDGER ENTRY {currentPage.pageNumber}
+                          DIARY ENTRY {currentPage.pageNumber}
                         </span>
                         <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#181512]">
                           {currentPage.title}
@@ -199,7 +291,6 @@ export function FieldLedgerBook({
                         </div>
                       </div>
 
-                      {/* Right Page */}
                       <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#1F1A16]/90 font-serif">
                         {currentPage.paragraphs.map((para, idx) => (
                           <p key={idx}>{para}</p>
@@ -364,7 +455,7 @@ export function FieldLedgerBook({
             className="inline-flex items-center gap-2 rounded-full border border-[#EDE8DF]/20 bg-[#221D18] px-5 py-2.5 text-xs sm:text-sm font-mono text-[#EDE8DF] disabled:opacity-35 hover:border-[#D48C3B] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>Turn Back</span>
+            <span>Previous Page</span>
           </button>
 
           <button
@@ -373,7 +464,7 @@ export function FieldLedgerBook({
             disabled={spreadIndex === totalSpreads - 1}
             className="inline-flex items-center gap-2 rounded-full bg-[#D48C3B] px-5 py-2.5 text-xs sm:text-sm font-mono font-semibold text-[#171411] disabled:opacity-35 hover:bg-[#E09B4B] transition-colors"
           >
-            <span>Turn Page</span>
+            <span>Next Page</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
