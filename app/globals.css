@@ -6,63 +6,61 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
-  --paper-warm: #F4EFE6;
-  --ink-sepia: #2A241E;
-  --parchment-cool: #EFECE6;
-  --slate-draft: #1D2A33;
-  --sage-deep: #2D4739;
-  --brass-muted: #C47D2B;
-  --alabaster: #F7F3EB;
-  --espresso: #181512;
-  --charcoal-matte: #121312;
-  --bone-soft: #ECE8E1;
+/* Focused atmospheric backgrounds */
+.bg-isobar-dark {
+  background-color: #111211;
+  background-image:
+    radial-gradient(circle at 80% 25%, rgba(212, 140, 59, 0.09), transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(77, 124, 98, 0.09), transparent 45%);
 }
 
-/* Subtle paper grain & blueprint utilities */
-.bg-notebook-grid {
+.bg-vellum-warm {
+  background-color: #E7DEC9;
   background-image:
-    linear-gradient(to right, rgba(42, 36, 30, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(42, 36, 30, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(31, 26, 22, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 26, 22, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-.bg-swiss-grid {
+.bg-blueprint-deep {
+  background-color: #121D24;
   background-image:
-    linear-gradient(to right, rgba(29, 42, 51, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 42, 51, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(212, 140, 59, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 140, 59, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(237, 232, 223, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 232, 223, 0.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.bg-atelier-stone {
+  background-color: #DDD4C3;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(45, 71, 57, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(196, 125, 43, 0.09), transparent 45%);
+}
+
+.bg-telemetry-obsidian {
+  background-color: #0D0E0D;
+  background-image:
+    radial-gradient(rgba(237, 232, 223, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-.bg-telemetry-grid {
-  background-image:
-    radial-gradient(rgba(236, 232, 225, 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Tactile surfaces */
+.clay-surface {
+  background: rgba(246, 241, 232, 0.9);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 44px -18px rgba(24, 21, 18, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(24, 21, 18, 0.06);
 }
 
-/* Claymorphic & Neumorphic surfaces for Chapter 03 */
-.clay-card {
-  background: rgba(247, 243, 235, 0.82);
-  backdrop-filter: blur(14px);
+.neu-btn {
+  background: #EFE8DA;
   box-shadow:
-    0 18px 40px -18px rgba(24, 21, 18, 0.16),
-    inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -3px 6px rgba(24, 21, 18, 0.05);
-}
-
-.neu-pill {
-  background: #F1ECE2;
-  box-shadow:
-    4px 4px 10px rgba(24, 21, 18, 0.09),
+    4px 4px 10px rgba(24, 21, 18, 0.12),
     -4px -4px 10px rgba(255, 255, 255, 0.85);
-}
-
-.neu-pill-active {
-  background: #181512;
-  color: #F7F3EB;
-  box-shadow:
-    inset 2px 2px 6px rgba(0, 0, 0, 0.45),
-    0 4px 12px rgba(24, 21, 18, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {

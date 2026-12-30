@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${jakarta.variable} ${jetbrains.variable} scroll-smooth antialiased`}
+      className={`${fraunces.variable} ${spaceGrotesk.variable} ${jetbrains.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#F4EFE6] text-[#2A241E] font-sans selection:bg-[#C47D2B]/25 selection:text-[#181512]">
+      <body className="min-h-screen bg-[#111211] text-[#EDE8DF] font-sans selection:bg-[#D48C3B]/30 selection:text-[#EDE8DF]">
         {children}
       </body>
     </html>

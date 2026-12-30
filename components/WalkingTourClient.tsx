@@ -40,7 +40,6 @@ export function WalkingTourClient({ data }: WalkingTourClientProps) {
         {ch3 ? (
           <ChapterThreeVentures
             chapter={ch3}
-            hero={data.hero}
             ventures={data.ventures}
           />
         ) : null}

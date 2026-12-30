@@ -24,9 +24,10 @@ export function FieldLedgerBook({
   predictor,
   hero,
 }: FieldLedgerBookProps) {
-  const totalSpreads = pages.length + 1; // 4 ledger spreads + 1 predictor spread
+  const totalSpreads = pages.length + 1;
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [flippingKey, setFlippingKey] = useState(0);
 
   const [horizonId, setHorizonId] = useState(
     predictor.horizons[0]?.id ?? "h-90d"
@@ -40,8 +41,9 @@ export function FieldLedgerBook({
 
   const goTo = useCallback(
     (next: number) => {
-      if (next < 0 || next >= totalSpreads) return;
+      if (next < 0 || next >= totalSpreads || next === spreadIndex) return;
       setDirection(next > spreadIndex ? 1 : -1);
+      setFlippingKey((k) => k + 1);
       setSpreadIndex(next);
     },
     [spreadIndex, totalSpreads]
@@ -72,42 +74,38 @@ export function FieldLedgerBook({
   return (
     <section
       id="field-ledger"
-      className="relative bg-[#EFECE6] text-[#2A241E] py-20 sm:py-28 border-b border-[#2A241E]/12"
+      className="relative bg-[#171411] text-[#EDE8DF] py-20 sm:py-28 border-b border-[#EDE8DF]/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#C47D2B]">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Chapter 05 · Field Ledger</span>
+            <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D48C3B]">
+              <BookOpen className="w-4 h-4" />
+              <span>Chapter 05 · Hardcover Ledger</span>
             </div>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#181512]">
+            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-medium text-[#EDE8DF]">
               The Field Ledger
             </h2>
-            <p className="mt-1 text-sm text-[#2A241E]/75">
-              Unvarnished notes on friction, seams, and building without a fixed
-              map. Flip with arrows, clicks, or swipe.
-            </p>
           </div>
 
-          <div className="font-mono text-xs text-[#2A241E]/65">
+          <div className="font-mono text-xs sm:text-sm text-[#EDE8DF]/70">
             Spread {String(spreadIndex + 1).padStart(2, "0")} /{" "}
             {String(totalSpreads).padStart(2, "0")}
           </div>
         </div>
 
-        {/* Spread selector pills */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        {/* Spread Tabs */}
+        <div className="flex flex-wrap gap-2 mb-7">
           {pages.map((p, idx) => (
             <button
               key={p.id}
               type="button"
               onClick={() => goTo(idx)}
-              className={`rounded-full px-3 py-1.5 text-xs font-mono transition-colors ${
+              className={`rounded-full px-4 py-2 text-xs font-mono transition-colors ${
                 spreadIndex === idx
-                  ? "bg-[#181512] text-[#F7F3EB]"
-                  : "border border-[#2A241E]/15 bg-[#F7F3EB]/70 text-[#2A241E]/75 hover:border-[#C47D2B]"
+                  ? "bg-[#D48C3B] text-[#171411] font-semibold"
+                  : "border border-[#EDE8DF]/18 bg-[#221D18] text-[#EDE8DF]/75 hover:border-[#D48C3B]"
               }`}
             >
               {p.pageNumber} · {p.title}
@@ -116,269 +114,266 @@ export function FieldLedgerBook({
           <button
             type="button"
             onClick={() => goTo(pages.length)}
-            className={`rounded-full px-3 py-1.5 text-xs font-mono transition-colors ${
+            className={`rounded-full px-4 py-2 text-xs font-mono transition-colors ${
               isPredictorSpread
-                ? "bg-[#2D4739] text-[#F7F3EB]"
-                : "border border-[#2D4739]/30 bg-[#F7F3EB]/70 text-[#2D4739] hover:bg-[#2D4739]/10"
+                ? "bg-[#4D7C62] text-[#111211] font-semibold"
+                : "border border-[#4D7C62]/45 bg-[#221D18] text-[#7BC49A] hover:bg-[#4D7C62]/20"
             }`}
           >
             05 · Trajectory Predictor
           </button>
         </div>
 
-        {/* Book Shell with Page-Edge Thickness */}
-        <div className="relative">
-          {/* Layered paper stack edges */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute -bottom-2 inset-x-3 h-4 rounded-b-2xl border border-[#2A241E]/15 bg-[#E6E0D4]"
-          />
-          <div
-            aria-hidden="true"
-            className="hidden sm:block absolute -bottom-3.5 inset-x-6 h-4 rounded-b-2xl border border-[#2A241E]/12 bg-[#DDD6C7]"
-          />
-
-          {/* Active Book Spread */}
-          <div
-            className="relative overflow-hidden rounded-2xl border border-[#2A241E]/20 bg-[#F7F3EB] shadow-[0_24px_60px_-20px_rgba(24,21,18,0.25)] min-h-[430px]"
-            style={{ perspective: 1200 }}
-          >
-            {/* Center Spine Gutter (Desktop) */}
+        {/* Leather-Bound Hardcover Book Frame */}
+        <div className="rounded-[28px] bg-[#2C2119] p-3 sm:p-5 shadow-[0_35px_80px_-20px_rgba(0,0,0,0.8)] border border-[#D48C3B]/25">
+          {/* Paper Stack Thickness */}
+          <div className="relative rounded-2xl bg-[#D8CEBC] p-1 sm:p-1.5 shadow-inner">
             <div
-              aria-hidden="true"
-              className="hidden md:block absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-transparent via-[#2A241E]/15 to-transparent z-10"
-            />
+              className="relative overflow-hidden rounded-xl bg-[#F4ECE0] text-[#1F1A16] min-h-[460px]"
+              style={{ perspective: 1800 }}
+            >
+              {/* Center Spine Gutter */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-transparent via-[#1F1A16]/[0.14] to-transparent pointer-events-none z-20"
+              />
 
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={spreadIndex}
-                custom={direction}
-                drag={isPredictorSpread ? false : "x"}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.15}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) goTo(spreadIndex + 1);
-                  else if (info.offset.x > 60) goTo(spreadIndex - 1);
-                }}
-                initial={{
-                  opacity: 0,
-                  x: direction > 0 ? 48 : -48,
-                  rotateY: direction > 0 ? 10 : -10,
-                }}
-                animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                exit={{
-                  opacity: 0,
-                  x: direction > 0 ? -48 : 48,
-                  rotateY: direction > 0 ? -10 : 10,
-                }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  transformOrigin: direction > 0 ? "left center" : "right center",
-                  transformStyle: "preserve-3d",
-                }}
-                className="p-6 sm:p-10 will-change-transform"
-              >
-                {currentPage ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
-                    {/* Left Page */}
-                    <div>
-                      <span className="font-mono text-xs text-[#C47D2B]">
-                        ENTRY {currentPage.pageNumber}
-                      </span>
-                      <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-[#181512]">
-                        {currentPage.title}
-                      </h3>
-                      <p className="mt-2 text-sm font-medium text-[#2D4739]">
-                        {currentPage.subtitle}
-                      </p>
+              {/* Hinged 3D Turning Page Leaf Effect */}
+              <AnimatePresence>
+                {flippingKey > 0 ? (
+                  <motion.div
+                    key={`leaf-${flippingKey}`}
+                    aria-hidden="true"
+                    initial={{
+                      rotateY: direction > 0 ? 0 : -180,
+                      opacity: 0.9,
+                    }}
+                    animate={{
+                      rotateY: direction > 0 ? -180 : 0,
+                      opacity: 0,
+                    }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    style={{
+                      transformOrigin: "left center",
+                      transformStyle: "preserve-3d",
+                    }}
+                    className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 right-0 bg-gradient-to-r from-[#E3D8C6] to-[#F7F1E7] shadow-2xl z-30 border-l border-[#1F1A16]/15 will-change-transform"
+                  />
+                ) : null}
+              </AnimatePresence>
 
-                      <div className="mt-6 rounded-xl border-l-2 border-[#C47D2B] bg-[#EFECE6]/75 p-4 font-mono text-xs text-[#2A241E]/80 leading-relaxed">
-                        {currentPage.fieldNote}
-                      </div>
-                    </div>
-
-                    {/* Right Page */}
-                    <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#2A241E]/85">
-                      {currentPage.paragraphs.map((para, idx) => (
-                        <p key={idx}>{para}</p>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  /* Final Spread: Interactive Trajectory & Readiness Predictor */
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div className="lg:col-span-5 space-y-5">
+              {/* Active Spread Content */}
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={spreadIndex}
+                  custom={direction}
+                  drag={isPredictorSpread ? false : "x"}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.12}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) goTo(spreadIndex + 1);
+                    else if (info.offset.x > 60) goTo(spreadIndex - 1);
+                  }}
+                  initial={{ opacity: 0, x: direction > 0 ? 24 : -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: direction > 0 ? -24 : 24 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="p-6 sm:p-10 md:p-12"
+                >
+                  {currentPage ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-start">
+                      {/* Left Page */}
                       <div>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#2D4739]">
-                          <SlidersHorizontal className="w-3.5 h-3.5" />
-                          <span>INTERACTIVE DIAGNOSTIC</span>
+                        <span className="font-mono text-xs font-semibold text-[#9E5B1B]">
+                          LEDGER ENTRY {currentPage.pageNumber}
                         </span>
-                        <h3 className="mt-1 font-serif text-2xl font-medium text-[#181512]">
-                          Trajectory & Readiness Predictor
+                        <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#181512]">
+                          {currentPage.title}
                         </h3>
-                        <p className="mt-1 text-xs text-[#2A241E]/75">
-                          Pick your horizon, primary bottleneck, and pathway to
-                          generate an actionable field brief.
+                        <p className="mt-3 text-base font-medium text-[#2D4739]">
+                          {currentPage.subtitle}
                         </p>
-                      </div>
 
-                      <div>
-                        <label className="block font-mono text-[11px] uppercase tracking-wider text-[#2A241E]/70 mb-1.5">
-                          1. Horizon
-                        </label>
-                        <div className="flex flex-wrap gap-1.5">
-                          {predictor.horizons.map((h) => (
-                            <button
-                              key={h.id}
-                              type="button"
-                              onClick={() => setHorizonId(h.id)}
-                              className={`rounded-lg px-3 py-1.5 text-xs font-mono transition-colors ${
-                                horizonId === h.id
-                                  ? "bg-[#181512] text-[#F7F3EB]"
-                                  : "border border-[#2A241E]/15 bg-white/70 text-[#2A241E]"
-                              }`}
-                            >
-                              {h.label}
-                            </button>
-                          ))}
+                        <div className="mt-7 rounded-2xl border-l-4 border-[#9E5B1B] bg-[#E7DEC9] p-4 font-mono text-xs sm:text-sm text-[#1F1A16]/85 leading-relaxed">
+                          {currentPage.fieldNote}
                         </div>
                       </div>
 
-                      <div>
-                        <label className="block font-mono text-[11px] uppercase tracking-wider text-[#2A241E]/70 mb-1.5">
-                          2. Constraint / Bottleneck
-                        </label>
-                        <div className="flex flex-wrap gap-1.5">
-                          {predictor.constraints.map((c) => (
-                            <button
-                              key={c.id}
-                              type="button"
-                              onClick={() => setConstraintId(c.id)}
-                              className={`rounded-lg px-3 py-1.5 text-xs font-mono transition-colors ${
-                                constraintId === c.id
-                                  ? "bg-[#C47D2B] text-[#F7F3EB]"
-                                  : "border border-[#2A241E]/15 bg-white/70 text-[#2A241E]"
-                              }`}
-                            >
-                              {c.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block font-mono text-[11px] uppercase tracking-wider text-[#2A241E]/70 mb-1.5">
-                          3. Pathway
-                        </label>
-                        <div className="flex flex-wrap gap-1.5">
-                          {predictor.pathways.map((p) => (
-                            <button
-                              key={p.id}
-                              type="button"
-                              onClick={() => setPathwayId(p.id)}
-                              className={`rounded-lg px-3 py-1.5 text-xs font-mono transition-colors ${
-                                pathwayId === p.id
-                                  ? "bg-[#2D4739] text-[#F7F3EB]"
-                                  : "border border-[#2A241E]/15 bg-white/70 text-[#2A241E]"
-                              }`}
-                            >
-                              {p.label}
-                            </button>
-                          ))}
-                        </div>
+                      {/* Right Page */}
+                      <div className="space-y-4 text-base sm:text-lg leading-relaxed text-[#1F1A16]/90 font-serif">
+                        {currentPage.paragraphs.map((para, idx) => (
+                          <p key={idx}>{para}</p>
+                        ))}
                       </div>
                     </div>
+                  ) : (
+                    /* Final Spread: Trajectory & Readiness Predictor */
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                      <div className="lg:col-span-5 space-y-5">
+                        <div>
+                          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#2D4739] font-semibold">
+                            <SlidersHorizontal className="w-4 h-4" />
+                            <span>TRAJECTORY DIAGNOSTIC</span>
+                          </span>
+                          <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-[#181512]">
+                            Readiness Predictor
+                          </h3>
+                        </div>
 
-                    {/* Computed Output */}
-                    <div className="lg:col-span-7 rounded-2xl border border-[#2A241E]/15 bg-[#EFECE6]/75 p-5 sm:p-6 space-y-5">
-                      {activePathway && activeHorizon && activeConstraint ? (
-                        <>
-                          <div>
-                            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#2D4739]">
-                              <Compass className="w-3.5 h-3.5" />
-                              Focus Pillars ({activeHorizon.label})
-                            </p>
-                            <p className="mt-1 text-xs text-[#2A241E]/70">
-                              {activeHorizon.note}
-                            </p>
-                            <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm text-[#181512]">
-                              {activePathway.focusPillars.map((pillar, i) => (
-                                <li key={i} className="flex items-start gap-2">
-                                  <span className="font-mono text-[#2D4739]">
-                                    0{i + 1}.
-                                  </span>
-                                  <span>{pillar}</span>
-                                </li>
-                              ))}
-                            </ul>
+                        <div>
+                          <label className="block font-mono text-xs uppercase tracking-wider text-[#1F1A16]/70 mb-2">
+                            1. Horizon
+                          </label>
+                          <div className="flex flex-wrap gap-2">
+                            {predictor.horizons.map((h) => (
+                              <button
+                                key={h.id}
+                                type="button"
+                                onClick={() => setHorizonId(h.id)}
+                                className={`rounded-xl px-3.5 py-2 text-xs font-mono transition-colors ${
+                                  horizonId === h.id
+                                    ? "bg-[#181512] text-[#EDE8DF]"
+                                    : "border border-[#1F1A16]/20 bg-white/75 text-[#1F1A16]"
+                                }`}
+                              >
+                                {h.label}
+                              </button>
+                            ))}
                           </div>
+                        </div>
 
-                          <div className="rounded-xl border border-[#C47D2B]/35 bg-[#C47D2B]/10 p-3.5">
-                            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#C47D2B]">
-                              <AlertTriangle className="w-3.5 h-3.5" />
-                              Risk / Bug Check: {activeConstraint.label}
-                            </p>
-                            <p className="mt-1 text-xs text-[#2A241E]/85 leading-relaxed">
-                              {activeConstraint.riskNote}
-                            </p>
+                        <div>
+                          <label className="block font-mono text-xs uppercase tracking-wider text-[#1F1A16]/70 mb-2">
+                            2. Bottleneck
+                          </label>
+                          <div className="flex flex-wrap gap-2">
+                            {predictor.constraints.map((c) => (
+                              <button
+                                key={c.id}
+                                type="button"
+                                onClick={() => setConstraintId(c.id)}
+                                className={`rounded-xl px-3.5 py-2 text-xs font-mono transition-colors ${
+                                  constraintId === c.id
+                                    ? "bg-[#9E5B1B] text-[#EDE8DF]"
+                                    : "border border-[#1F1A16]/20 bg-white/75 text-[#1F1A16]"
+                                }`}
+                              >
+                                {c.label}
+                              </button>
+                            ))}
                           </div>
+                        </div>
 
-                          <div>
-                            <p className="font-mono text-[11px] uppercase tracking-wider text-[#181512]/70">
-                              Immediate Next Steps
-                            </p>
-                            <ul className="mt-2 space-y-1.5 text-xs sm:text-sm text-[#2A241E]/90">
-                              {activePathway.nextSteps.map((step, i) => (
-                                <li key={i} className="flex items-start gap-2">
-                                  <ArrowRight className="w-3.5 h-3.5 text-[#C47D2B] shrink-0 mt-1" />
-                                  <span>{step}</span>
-                                </li>
-                              ))}
-                            </ul>
+                        <div>
+                          <label className="block font-mono text-xs uppercase tracking-wider text-[#1F1A16]/70 mb-2">
+                            3. Pathway
+                          </label>
+                          <div className="flex flex-wrap gap-2">
+                            {predictor.pathways.map((p) => (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => setPathwayId(p.id)}
+                                className={`rounded-xl px-3.5 py-2 text-xs font-mono transition-colors ${
+                                  pathwayId === p.id
+                                    ? "bg-[#2D4739] text-[#EDE8DF]"
+                                    : "border border-[#1F1A16]/20 bg-white/75 text-[#1F1A16]"
+                                }`}
+                              >
+                                {p.label}
+                              </button>
+                            ))}
                           </div>
+                        </div>
+                      </div>
 
-                          <div className="pt-2 flex justify-end">
-                            <a
-                              href={`${hero.whatsappUrl}?text=${encodeURIComponent(
-                                `Hi Alman, I ran the Trajectory Predictor (${activeHorizon.label} / ${activeConstraint.label} / ${activePathway.label}) and would like to connect.`
-                              )}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-4 py-2 text-xs font-mono text-[#F7F3EB] hover:bg-[#2D4739] transition-colors"
-                            >
-                              <span>Send Brief via WhatsApp</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </a>
-                          </div>
-                        </>
-                      ) : null}
+                      <div className="lg:col-span-7 rounded-2xl border border-[#1F1A16]/15 bg-[#E7DEC9] p-6 space-y-5">
+                        {activePathway && activeHorizon && activeConstraint ? (
+                          <>
+                            <div>
+                              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#2D4739] font-semibold">
+                                <Compass className="w-4 h-4" />
+                                Focus Pillars ({activeHorizon.label})
+                              </p>
+                              <ul className="mt-3 space-y-2 text-sm text-[#181512]">
+                                {activePathway.focusPillars.map((pillar, i) => (
+                                  <li key={i} className="flex items-start gap-2">
+                                    <span className="font-mono font-semibold text-[#2D4739]">
+                                      0{i + 1}.
+                                    </span>
+                                    <span>{pillar}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="rounded-xl border border-[#9E5B1B]/40 bg-[#9E5B1B]/12 p-4">
+                              <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#9E5B1B] font-semibold">
+                                <AlertTriangle className="w-4 h-4" />
+                                Risk Check: {activeConstraint.label}
+                              </p>
+                              <p className="mt-1 text-sm text-[#1F1A16]/85">
+                                {activeConstraint.riskNote}
+                              </p>
+                            </div>
+
+                            <div>
+                              <p className="font-mono text-xs uppercase tracking-wider text-[#181512]/70 font-semibold">
+                                Immediate Next Steps
+                              </p>
+                              <ul className="mt-2 space-y-2 text-sm text-[#1F1A16]">
+                                {activePathway.nextSteps.map((step, i) => (
+                                  <li key={i} className="flex items-start gap-2">
+                                    <ArrowRight className="w-4 h-4 text-[#9E5B1B] shrink-0 mt-0.5" />
+                                    <span>{step}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="pt-2 flex justify-end">
+                              <a
+                                href={`${hero.whatsappUrl}?text=${encodeURIComponent(
+                                  `Hi Alman, I ran the Trajectory Predictor (${activeHorizon.label} / ${activeConstraint.label} / ${activePathway.label}).`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full bg-[#181512] px-5 py-2.5 text-xs font-mono text-[#EDE8DF] hover:bg-[#2D4739] transition-colors"
+                              >
+                                <span>Send Brief via WhatsApp</span>
+                                <ArrowRight className="w-4 h-4" />
+                              </a>
+                            </div>
+                          </>
+                        ) : null}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 
-        {/* Book Footer Navigation Controls */}
-        <div className="mt-6 flex items-center justify-between">
+        {/* Book Page-Turn Controls */}
+        <div className="mt-7 flex items-center justify-between">
           <button
             type="button"
             onClick={() => goTo(spreadIndex - 1)}
             disabled={spreadIndex === 0}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#2A241E]/20 bg-[#F7F3EB] px-4 py-2 text-xs font-mono text-[#2A241E] disabled:opacity-40 hover:border-[#181512] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-[#EDE8DF]/20 bg-[#221D18] px-5 py-2.5 text-xs sm:text-sm font-mono text-[#EDE8DF] disabled:opacity-35 hover:border-[#D48C3B] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>Previous Page</span>
+            <span>Turn Back</span>
           </button>
 
           <button
             type="button"
             onClick={() => goTo(spreadIndex + 1)}
             disabled={spreadIndex === totalSpreads - 1}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#181512] px-4 py-2 text-xs font-mono text-[#F7F3EB] disabled:opacity-40 hover:bg-[#2D4739] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D48C3B] px-5 py-2.5 text-xs sm:text-sm font-mono font-semibold text-[#171411] disabled:opacity-35 hover:bg-[#E09B4B] transition-colors"
           >
-            <span>Next Page</span>
+            <span>Turn Page</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
